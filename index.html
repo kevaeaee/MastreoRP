@@ -1739,6 +1739,184 @@
     .mastreo-quick-search-header { padding-left:14px !important; padding-right:14px !important; gap:9px !important; }
     #quick-search-input { font-size:13px !important; }
   }
+
+
+  /* MAIN HERO ARTWORK — focal alignment correction */
+  .mastreo-hero-art {
+    overflow: hidden !important;
+    isolation: isolate;
+  }
+  .mastreo-hero-art img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    object-position: 66% 50% !important;
+  }
+  @media (max-width: 767px) {
+    .mastreo-hero-art img {
+      object-position: 69% 50% !important;
+    }
+  }
+  @media (max-width: 420px) {
+    .mastreo-hero-art img {
+      object-position: 71% 50% !important;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mastreo-hero-art img { animation: none !important; }
+  }
+
+
+  /* HERO ARTWORK — softer feather, farther-left focal point, continuous motion.
+     The fade is performed by a broad alpha mask rather than stacked hard gradient stops. */
+  .mastreo-hero-art {
+    overflow: hidden !important;
+    isolation: isolate !important;
+    contain: paint;
+  }
+  .mastreo-hero-art img {
+    display: block !important;
+    width: 100% !important;
+    height: 100% !important;
+    max-width: none !important;
+    object-fit: cover !important;
+    object-position: 84% 50% !important;
+    transform-origin: 58% 50% !important;
+    backface-visibility: hidden;
+    -webkit-backface-visibility: hidden;
+    will-change: transform;
+    animation: mastreoArtworkGlide 58s cubic-bezier(.42,0,.58,1) infinite alternate !important;
+    /* Feather the left image edge over a wide area to eliminate a visible seam. */
+    -webkit-mask-image: linear-gradient(90deg,
+      transparent 0%,
+      rgba(0,0,0,.08) 5%,
+      rgba(0,0,0,.22) 11%,
+      rgba(0,0,0,.48) 19%,
+      rgba(0,0,0,.76) 29%,
+      rgba(0,0,0,.94) 39%,
+      #000 49%,
+      #000 100%);
+    mask-image: linear-gradient(90deg,
+      transparent 0%,
+      rgba(0,0,0,.08) 5%,
+      rgba(0,0,0,.22) 11%,
+      rgba(0,0,0,.48) 19%,
+      rgba(0,0,0,.76) 29%,
+      rgba(0,0,0,.94) 39%,
+      #000 49%,
+      #000 100%);
+    mask-repeat: no-repeat;
+    mask-size: 100% 100%;
+  }
+  @keyframes mastreoArtworkGlide {
+    0%   { transform: translate3d(0,0,0) scale(1.075); }
+    100% { transform: translate3d(-1.35%,-.35%,0) scale(1.125); }
+  }
+
+  /* A continuous, multi-stop overlay blends artwork into copy without a hard fade band. */
+  html.dark .mastreo-hero::before,
+  html:not(.dark) .mastreo-hero::before {
+    transition: background 1.1s cubic-bezier(.22,1,.36,1);
+  }
+  html.dark .mastreo-hero::before {
+    background:
+      linear-gradient(90deg,
+        rgba(8,8,23,.985) 0%,
+        rgba(9,9,27,.955) 14%,
+        rgba(11,10,31,.86) 28%,
+        rgba(13,11,36,.67) 42%,
+        rgba(14,12,39,.40) 57%,
+        rgba(15,12,42,.16) 74%,
+        rgba(15,12,42,.035) 90%,
+        rgba(15,12,42,0) 100%),
+      linear-gradient(0deg, rgba(6,7,20,.26) 0%, transparent 48%);
+  }
+  html:not(.dark) .mastreo-hero::before {
+    background:
+      linear-gradient(90deg,
+        rgba(246,243,253,.99) 0%,
+        rgba(246,243,253,.965) 14%,
+        rgba(243,240,251,.90) 28%,
+        rgba(238,237,249,.75) 42%,
+        rgba(233,241,243,.53) 57%,
+        rgba(232,244,244,.29) 74%,
+        rgba(237,229,247,.10) 90%,
+        rgba(237,229,247,.025) 100%),
+      linear-gradient(0deg, rgba(246,243,253,.20) 0%, transparent 52%) !important;
+  }
+  html:not(.dark) .mastreo-hero-art img {
+    opacity: .68 !important;
+    filter: saturate(.82) contrast(.88) brightness(1.08) !important;
+    mix-blend-mode: multiply;
+  }
+
+  /* Tablet crop — keep the subject left-shifted while preserving visual breathing room. */
+  @media (min-width: 768px) and (max-width: 1100px) {
+    .mastreo-hero-art img { object-position: 86% 50% !important; }
+    .mastreo-hero-art {
+      width: 83% !important;
+    }
+  }
+
+  /* Mobile crop uses a vertical feather so the image dissolves into the text area. */
+  @media (max-width: 767px) {
+    .mastreo-hero-art {
+      width: 100% !important;
+      height: 70% !important;
+      top: 0 !important;
+    }
+    .mastreo-hero-art img {
+      object-position: 84% 48% !important;
+      transform-origin: 55% 44% !important;
+      -webkit-mask-image: linear-gradient(180deg,
+        #000 0%,
+        #000 39%,
+        rgba(0,0,0,.96) 49%,
+        rgba(0,0,0,.78) 61%,
+        rgba(0,0,0,.48) 73%,
+        rgba(0,0,0,.18) 85%,
+        transparent 100%);
+      mask-image: linear-gradient(180deg,
+        #000 0%,
+        #000 39%,
+        rgba(0,0,0,.96) 49%,
+        rgba(0,0,0,.78) 61%,
+        rgba(0,0,0,.48) 73%,
+        rgba(0,0,0,.18) 85%,
+        transparent 100%);
+    }
+    html.dark .mastreo-hero::before {
+      background: linear-gradient(180deg,
+        rgba(8,8,23,.06) 0%,
+        rgba(8,8,23,.12) 23%,
+        rgba(8,8,23,.34) 43%,
+        rgba(9,8,26,.74) 62%,
+        rgba(10,9,29,.96) 79%,
+        rgba(10,9,29,.99) 100%) !important;
+    }
+    html:not(.dark) .mastreo-hero::before {
+      background: linear-gradient(180deg,
+        rgba(246,243,253,.02) 0%,
+        rgba(246,243,253,.08) 23%,
+        rgba(244,241,251,.28) 43%,
+        rgba(242,239,251,.62) 61%,
+        rgba(241,239,250,.91) 79%,
+        rgba(241,239,250,.98) 100%) !important;
+    }
+    html:not(.dark) .mastreo-hero-art img {
+      opacity: .70 !important;
+      filter: saturate(.82) contrast(.9) brightness(1.10) !important;
+    }
+  }
+  @media (max-width: 420px) {
+    .mastreo-hero-art img { object-position: 86% 48% !important; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mastreo-hero-art img { animation: none !important; transform: scale(1.07) !important; }
+  }
+
 </style>
     <link rel="preconnect" href="https://i.imgur.com" crossorigin>
 </head>
