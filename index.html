@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#050814">
-    <title>The Mastreo — Signature Edition</title>
+    <title>The Mastreo — Debugged Edition</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2305,6 +2305,314 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
 }
 
 </style>
+
+<style id="mastreo-final-debug-fixes">
+  /* Final layout audit: predictable sizing and no hidden horizontal overflow. */
+  html, body { max-width:100%; overflow-x:clip; }
+  body { min-width:320px; }
+  .mastreo-header-inner,
+  .mastreo-shell,
+  .mastreo-page,
+  .mastreo-page-header,
+  .mastreo-page-header-copy,
+  .mastreo-rule-grid,
+  .mastreo-rule-card,
+  .mastreo-rule-top,
+  .mastreo-rule-detail-inner,
+  .mastreo-tools,
+  .mastreo-search { min-width:0; }
+  .mastreo-shell { width:100%; }
+  .mastreo-shell img,
+  .mastreo-gateway img,
+  .mastreo-discord-dialog img { max-width:100%; }
+
+  /* Move back-to-top into the header: it no longer obscures rule cards. */
+  .mastreo-scrolltop { display:none !important; }
+  .mastreo-top-return {
+    position:relative !important;
+    inset:auto !important;
+    display:inline-flex !important;
+    flex:0 0 42px !important;
+    width:42px !important;
+    height:42px !important;
+    align-items:center !important;
+    justify-content:center !important;
+    opacity:0;
+    pointer-events:none;
+    transform:translateY(-6px) scale(.92);
+    transition:opacity .34s var(--m-ease),transform .48s var(--m-spring),background .3s,border-color .3s !important;
+  }
+  .mastreo-top-return.is-visible { opacity:1 !important; pointer-events:auto !important; transform:translateY(0) scale(1) !important; }
+  .mastreo-top-return.is-hidden { opacity:0 !important; pointer-events:none !important; transform:translateY(-6px) scale(.92) !important; }
+  .mastreo-top-return svg { display:block; flex:0 0 auto; }
+
+  /* Rule cards: stable two-column desktop grid, generous single-column tablet/mobile flow. */
+  .mastreo-rule-grid {
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    align-items:stretch;
+    gap:16px;
+  }
+  .mastreo-rule-card {
+    display:flex;
+    flex-direction:column;
+    width:100%;
+    max-width:100%;
+    min-height:0;
+    overflow:visible;
+    padding:clamp(18px,2vw,24px);
+  }
+  .mastreo-rule-card::after { border-radius:inherit; }
+  .mastreo-rule-top { display:flex; align-items:flex-start; gap:12px; min-width:0; }
+  .mastreo-rule-top > .mastreo-rule-icon { flex:0 0 43px; }
+  .mastreo-rule-top > .min-w-0 { flex:1 1 auto; min-width:0; }
+  .mastreo-rule-actions { display:flex; flex:0 0 auto; align-items:center; justify-content:flex-end; gap:6px; margin-left:auto; }
+  .mastreo-rule-title {
+    min-width:0;
+    margin:0;
+    font-size:clamp(13px,1.05vw,14px);
+    line-height:1.48;
+    letter-spacing:-.008em;
+    overflow-wrap:anywhere;
+    word-break:normal;
+    hyphens:auto;
+  }
+  .mastreo-rule-desc { min-width:0; overflow-wrap:anywhere; line-height:1.82; }
+  .mastreo-rule-detail { min-width:0; }
+  .mastreo-rule-detail-inner { min-width:0; }
+  .mastreo-rule-footer { flex-wrap:wrap; }
+  .mastreo-icon-button {
+    width:34px;
+    height:34px;
+    flex:0 0 34px;
+    display:inline-grid;
+    place-items:center;
+  }
+  .mastreo-icon-button svg { display:block; width:15px; height:15px; transition:transform .45s var(--m-spring); }
+  .mastreo-rule-toggle.is-open svg { transform:rotate(180deg); }
+  .mastreo-icon-button:focus-visible { outline:2px solid var(--m-accent); outline-offset:3px; }
+
+  /* Buttons and labels should wrap rather than force their cards wider. */
+  .mastreo-button,
+  .mastreo-filter-button,
+  .mastreo-chip,
+  .mastreo-discord-action,
+  .mastreo-theme-option { min-width:0; max-width:100%; }
+  .mastreo-info-panel,
+  .mastreo-step,
+  .mastreo-session-card,
+  .mastreo-invite-bar,
+  .mastreo-recruit-hero,
+  .mastreo-session-banner { min-width:0; max-width:100%; }
+  .mastreo-info-panel p,
+  .mastreo-step p,
+  .mastreo-session-card p,
+  .mastreo-recruit-hero p,
+  .mastreo-session-banner p { overflow-wrap:anywhere; }
+  .mastreo-page-count { min-width:0; }
+
+  @media (max-width:920px) {
+    .mastreo-top-return { display:none !important; }
+    .mastreo-rule-grid { grid-template-columns:minmax(0,1fr) !important; gap:13px; }
+    .mastreo-rule-card { padding:clamp(17px,3vw,22px); }
+  }
+  @media (max-width:760px) {
+    .mastreo-header-inner { width:100%; }
+    .mastreo-header-actions { min-width:0; }
+    .mastreo-header-actions .mastreo-action { flex:0 0 auto; }
+    .mastreo-rule-card { border-radius:20px; }
+    .mastreo-rule-top { gap:10px; }
+    .mastreo-rule-title { font-size:14px; }
+    .mastreo-rule-desc { font-size:12px; }
+    .mastreo-rule-tabs { display:flex; width:100%; }
+    .mastreo-rule-tabs button { flex:1 1 0; min-width:0; white-space:normal; line-height:1.3; }
+    .mastreo-tools { min-width:0; }
+    .mastreo-search { width:100%; min-width:0; }
+    .mastreo-search input { width:100%; min-width:0; }
+    .mastreo-discord-layer { align-items:flex-start !important; }
+    .mastreo-discord-dialog { margin-block:auto !important; }
+  }
+  @media (max-width:420px) {
+    .mastreo-header-inner { gap:5px !important; }
+    .mastreo-header-actions { gap:4px !important; }
+    .mastreo-rule-card { padding:16px !important; }
+    .mastreo-rule-top {
+      display:grid !important;
+      grid-template-columns:40px minmax(0,1fr) !important;
+      column-gap:10px !important;
+      row-gap:8px !important;
+    }
+    .mastreo-rule-top > .mastreo-rule-icon { width:40px !important; height:40px !important; }
+    .mastreo-rule-actions { grid-column:2; justify-self:start; margin:0 !important; }
+    .mastreo-icon-button { width:32px; height:32px; flex-basis:32px; }
+    .mastreo-rule-title { font-size:13px; line-height:1.45; }
+    .mastreo-rule-desc { margin-top:12px; }
+  }
+  @media (max-width:350px) {
+    .mastreo-brand-name { max-width:92px; overflow:hidden; text-overflow:ellipsis; }
+    .mastreo-header-actions .mastreo-action { width:29px !important; height:29px !important; }
+    .mastreo-rule-tabs button { font-size:8px !important; padding-inline:2px !important; }
+  }
+  @media (max-height:620px) and (max-width:920px) {
+    .mastreo-discord-layer { align-items:flex-start !important; }
+    .mastreo-discord-dialog { margin-block:8px !important; }
+  }
+  @media (prefers-reduced-motion:reduce) {
+    .mastreo-top-return,
+    .mastreo-rule-card,
+    .mastreo-icon-button svg { transition:none !important; }
+  }
+</style>
+
+
+<style id="mastreo-final-overflow-and-alignment-fix">
+  /* Header geometry: reserve real space for both side groups, keep nav genuinely centered. */
+  @media (min-width:1380px) {
+    .mastreo-header-inner {
+      grid-template-columns:minmax(370px,1fr) minmax(390px,520px) minmax(370px,1fr) !important;
+      gap:clamp(10px,1.2vw,18px) !important;
+    }
+    .mastreo-top-nav { width:100% !important; min-width:0 !important; max-width:520px !important; }
+    .mastreo-header-actions { width:max-content; max-width:100%; min-width:370px !important; }
+  }
+  @media (min-width:921px) and (max-width:1379px) {
+    .mastreo-header-inner {
+      grid-template-columns:minmax(165px,1fr) minmax(370px,460px) minmax(160px,1fr) !important;
+      gap:clamp(7px,1vw,12px) !important;
+    }
+    .mastreo-top-nav { width:100% !important; min-width:0 !important; max-width:460px !important; }
+    .mastreo-top-nav button { padding-inline:clamp(4px,.55vw,7px) !important; font-size:clamp(9px,.75vw,10.5px) !important; }
+    .mastreo-live-pill { display:none !important; }
+    .mastreo-header-actions { min-width:160px !important; gap:6px !important; }
+    .mastreo-header-actions .mastreo-action { width:38px !important; height:38px !important; flex:0 0 38px !important; }
+    .mastreo-top-return { width:38px !important; height:38px !important; flex-basis:38px !important; }
+  }
+  .mastreo-header-inner > *, .mastreo-header-actions, .mastreo-top-nav { min-width:0; }
+
+  /* Decorative recruitment star stays inside the banner rather than extending its scroll width. */
+  .mastreo-recruit-hero { grid-template-columns:minmax(0,1.12fr) minmax(190px,.72fr) !important; }
+  .mastreo-recruit-hero::after {
+    width:clamp(100px,15vw,190px) !important;
+    height:clamp(100px,15vw,190px) !important;
+    display:grid !important;
+    place-items:center !important;
+    overflow:hidden !important;
+    right:0 !important;
+    top:0 !important;
+    font-size:clamp(100px,15vw,190px) !important;
+    line-height:1 !important;
+    pointer-events:none !important;
+  }
+  .mastreo-recruit-hero > * { min-width:0; }
+  .mastreo-recruit-orbit { width:min(100%,280px) !important; max-width:100% !important; }
+  @media (max-width:920px) {
+    .mastreo-recruit-hero { grid-template-columns:minmax(0,1fr) !important; }
+    .mastreo-recruit-hero::after { width:126px !important; height:126px !important; font-size:126px !important; right:0 !important; top:0 !important; }
+    .mastreo-recruit-orbit { width:min(220px,72vw) !important; justify-self:center !important; }
+  }
+  @media (max-width:420px) {
+    .mastreo-recruit-hero::after { width:92px !important; height:92px !important; font-size:92px !important; opacity:.65 !important; }
+    .mastreo-recruit-orbit { width:min(190px,66vw) !important; }
+  }
+
+  /* Compact desktop gateway for short viewport heights. The layer scrolls only as a safety net. */
+  @media (min-width:921px) and (max-height:760px) {
+    .mastreo-gateway {
+      display:flex !important;
+      align-items:center !important;
+      justify-content:center !important;
+      overflow-y:auto !important;
+      padding:12px 18px !important;
+    }
+    .mastreo-gateway-card {
+      width:min(960px,100%) !important;
+      grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr) !important;
+      gap:clamp(14px,2vw,24px) !important;
+      padding:clamp(15px,2.7vh,24px) !important;
+      margin:auto !important;
+      border-radius:28px !important;
+    }
+    .mastreo-gateway-art {
+      min-height:0 !important;
+      height:min(54vh,340px) !important;
+      aspect-ratio:auto !important;
+      border-radius:22px !important;
+    }
+    .mastreo-gateway-copy h2 { font-size:clamp(1.8rem,3.5vw,2.8rem) !important; margin:9px 0 10px !important; }
+    .mastreo-gateway-copy p { font-size:12px !important; line-height:1.68 !important; }
+    .mastreo-boot-track { margin:14px 0 7px !important; }
+    .mastreo-theme-picker { margin-top:13px !important; gap:8px !important; }
+    .mastreo-theme-option { min-height:54px !important; padding:9px 10px !important; }
+  }
+  @media (min-width:921px) and (max-height:560px) {
+    .mastreo-gateway-art { height:min(43vh,235px) !important; }
+    .mastreo-gateway-card { gap:13px !important; padding:13px !important; }
+    .mastreo-gateway-copy h2 { font-size:clamp(1.55rem,3vw,2.2rem) !important; }
+    .mastreo-theme-picker { margin-top:9px !important; }
+    .mastreo-theme-option { min-height:48px !important; }
+  }
+
+  /* Never allow a floating return control to cover a rule card. The return action lives in the header. */
+  .mastreo-scrolltop, .mastreo-floating-top, .mastreo-back-to-top { display:none !important; }
+  .mastreo-top-return { z-index:2 !important; }
+
+  /* Rules cards: contain decorative layers but let text and controls flow naturally. */
+  .mastreo-rule-grid { min-width:0 !important; width:100% !important; }
+  .mastreo-rule-card { min-width:0 !important; max-width:100% !important; }
+  .mastreo-rule-top > .min-w-0 { overflow-wrap:anywhere; }
+  .mastreo-rule-actions { flex-wrap:nowrap; }
+  .mastreo-rule-desc, .mastreo-rule-detail-inner { overflow-wrap:anywhere; }
+  .mastreo-tools, .mastreo-rule-tabs, .mastreo-search { max-width:100%; }
+
+  /* Long content in secondary panels must wrap, never force a wider layout. */
+  .mastreo-recruit-grid, .mastreo-session-cards, .mastreo-steps,
+  .mastreo-values-grid, .mastreo-intro-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  @media (max-width:920px) {
+    .mastreo-recruit-grid, .mastreo-session-cards, .mastreo-steps,
+    .mastreo-values-grid, .mastreo-intro-grid { grid-template-columns:minmax(0,1fr) !important; }
+  }
+  .mastreo-invite-bar { display:flex; align-items:center; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .mastreo-invite-bar > * { min-width:0; max-width:100%; }
+  .mastreo-invite-url { overflow-wrap:anywhere; }
+
+  @media (prefers-reduced-motion:reduce) {
+    .mastreo-recruit-orbit::before, .mastreo-recruit-orbit::after, .mastreo-orbit-core,
+    .mastreo-hero-art img, .mastreo-hero-side, .mastreo-hero-stamp::after { animation:none !important; }
+  }
+</style>
+
+<style id="mastreo-final-decoration-clipping-fix">
+  .mastreo-recruit-hero::after { display:none !important; }
+  .mastreo-recruit-hero { overflow:hidden; }
+</style>
+<style id="mastreo-final-hero-layout-fix">
+  @media (min-width:921px) {
+    .mastreo-hero-side {
+      position:absolute !important;
+      right:clamp(22px,4vw,55px) !important;
+      bottom:26px !important;
+      align-self:auto !important;
+      justify-self:auto !important;
+      max-width:min(42%,430px) !important;
+      z-index:3 !important;
+      margin:0 !important;
+    }
+    .mastreo-hero-copy { max-width:min(700px,100%) !important; }
+  }
+  @media (max-width:920px) {
+    .mastreo-hero-side {
+      position:relative !important;
+      right:auto !important;
+      bottom:auto !important;
+      grid-column:1 !important;
+      justify-self:start !important;
+      align-self:auto !important;
+      max-width:100% !important;
+      margin-top:4px !important;
+    }
+  }
+</style>
+
 </head>
 <body x-data="appData()" x-init="initApp()"
       @scroll.window="handleScroll()"
@@ -2518,6 +2826,9 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
           <button class="mastreo-action search-action" @click="openQuickSearch()" title="Pencarian cepat" aria-label="Pencarian cepat"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5"></path></svg></button>
           <button class="mastreo-action" @click="toggleTheme($event)" :title="isDark?'Mode terang':'Mode gelap'" aria-label="Ubah tema"><span x-show="isDark">☀️</span><span x-show="!isDark">🌙</span></button>
           <button class="mastreo-action" @click="openSettings()" title="Pengaturan" aria-label="Pengaturan"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"></circle><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.95-.08-.02a1.7 1.7 0 0 0-1.82.55l-.05.07h-3.4l-.03-.08a1.7 1.7 0 0 0-1.46-1.17 1.7 1.7 0 0 0-1.48.63l-.05.07-2.95-1.7.02-.08a1.7 1.7 0 0 0-.55-1.82l-.07-.05v-3.4l.08-.03a1.7 1.7 0 0 0 1.17-1.46 1.7 1.7 0 0 0-.63-1.48l-.07-.05 1.7-2.95.08.02a1.7 1.7 0 0 0 1.82-.55l.05-.07h3.4l.03.08a1.7 1.7 0 0 0 1.46 1.17 1.7 1.7 0 0 0 1.48-.63l.05-.07 2.95 1.7-.02.08a1.7 1.7 0 0 0 .55 1.82l.07.05v3.4l-.08.03a1.7 1.7 0 0 0-1.17 1.46z"></path></svg></button>
+          <button type="button" class="mastreo-action mastreo-top-return" @click="window.scrollTo({top:0,behavior:animationsEnabled?'smooth':'auto'});playSfx('tap')" :class="scrolled&&mainUiReady?'is-visible':'is-hidden'" title="Kembali ke atas" aria-label="Kembali ke atas">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 14 7-7 7 7"/><path d="M12 7v13"/></svg>
+          </button>
         </div>
       </div>
       <div x-show="islandExpanded" x-cloak @click.outside="islandExpanded=false" x-transition:enter="transition transform duration-400" x-transition:enter-start="opacity-0 -translate-y-2 scale-95" x-transition:enter-end="opacity-100 translate-y-0 scale-100" class="mastreo-live-pill" style="position:absolute;right:clamp(12px,3vw,42px);top:calc(100% + 9px);box-shadow:var(--m-shadow)"><span class="mastreo-live-dot"></span><span>Status komunitas • <span x-text="wibClock+' WIB'"></span></span><button @click="openSavedRulesDirectly();islandExpanded=false" style="margin-left:8px;color:var(--m-accent)">Pasal tersimpan →</button></div>
@@ -2532,7 +2843,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
         </template>
       </nav>
     </div>
-    <button class="mastreo-scrolltop" @click="window.scrollTo({top:0,behavior:'smooth'});playSfx('tap')" :class="scrolled&&mainUiReady?'opacity-100 translate-y-0':'opacity-0 translate-y-6 pointer-events-none'" aria-label="Kembali ke atas">↑</button>
+
 
     <!-- MAIN CONTENT / COMPLETE REDESIGN -->
     <div class="ios-viewport-shell" :style="getViewportShellStyle()">
@@ -2593,18 +2904,18 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
             <div class="ios-stage" :style="getRuleStageStyle()">
               <template x-if="activeRuleTab==='ingame'"><div class="mastreo-rule-grid" :class="{'is-filtering':isFiltering}">
                 <template x-for="(rule,index) in filteredInGameRules" :key="rule.id"><article class="mastreo-rule-card" :id="'rule-'+rule.id" :style="`--i:${index}`" :class="{'!border-violet-400/60':openAccordion===rule.id}">
-                  <div class="mastreo-rule-top"><span class="mastreo-rule-icon" x-text="rule.icon"></span><div class="min-w-0 flex-1"><span class="mastreo-rule-meta" x-text="'IN-GAME / '+String(index+1).padStart(2,'0')"></span><h3 class="mastreo-rule-title" x-html="highlightMatch(rule.title,debouncedQuery)"></h3></div><div class="mastreo-rule-actions"><button class="mastreo-icon-button" :class="{'is-pinned':isRulePinned(rule.id)}" @click.stop="togglePinRule(rule.id)" :aria-label="isRulePinned(rule.id)?'Hapus simpanan':'Simpan aturan'">♧</button><button class="mastreo-icon-button" @click="toggleAccordion(rule.id,$event)" :aria-expanded="openAccordion===rule.id">⌄</button></div></div>
+                  <div class="mastreo-rule-top"><span class="mastreo-rule-icon" x-text="rule.icon"></span><div class="min-w-0 flex-1"><span class="mastreo-rule-meta" x-text="'IN-GAME / '+String(index+1).padStart(2,'0')"></span><h3 class="mastreo-rule-title" x-html="highlightMatch(rule.title,debouncedQuery)"></h3></div><div class="mastreo-rule-actions"><button type="button" class="mastreo-icon-button" :class="{'is-pinned':isRulePinned(rule.id)}" @click.stop="togglePinRule(rule.id)" :aria-pressed="isRulePinned(rule.id)" :aria-label="isRulePinned(rule.id)?'Hapus dari aturan tersimpan':'Simpan aturan'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.75 4.75A1.75 1.75 0 0 1 8.5 3h7A1.75 1.75 0 0 1 17.25 4.75V21L12 17.5 6.75 21V4.75Z"/></svg></button><button type="button" class="mastreo-icon-button mastreo-rule-toggle" :class="{'is-open':openAccordion===rule.id}" @click="toggleAccordion(rule.id,$event)" :aria-expanded="openAccordion===rule.id" :aria-label="openAccordion===rule.id?'Tutup detail aturan':'Buka detail aturan'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div>
                   <p class="mastreo-rule-desc" x-html="highlightMatch(rule.desc,debouncedQuery)"></p>
                   <div class="mastreo-rule-detail" :class="{'open':openAccordion===rule.id}"><div class="mastreo-rule-detail-inner"><p x-html="highlightMatch(rule.detail,debouncedQuery)"></p><div class="mastreo-rule-footer"><span>ADDITIONAL DETAILS</span><button @click="copyToClipboard('['+rule.title+'] '+rule.desc+' — '+rule.detail,'Aturan disalin')" style="color:var(--m-accent)">SALIN ↗</button></div></div></div>
                 </article></template>
                 <div class="mastreo-empty" x-show="filteredInGameRules.length===0" x-cloak><div style="font-size:28px;margin-bottom:10px">⌕</div><strong>Tidak ada aturan yang cocok.</strong><p style="font-size:12px;margin-top:7px">Coba kata kunci lain atau reset filter.</p><button class="mastreo-button" style="margin-top:16px" @click="resetAllRuleFilters()">Tampilkan semua</button></div>
               </div></template>
               <template x-if="activeRuleTab==='bannedcars'"><div class="mastreo-rule-grid" :class="{'is-filtering':isFiltering}">
-                <template x-for="(rule,index) in filteredBannedCars" :key="rule.id"><article class="mastreo-rule-card" :id="'rule-'+rule.id" :style="`--i:${index}`"><div class="mastreo-rule-top"><span class="mastreo-rule-icon" style="background:rgba(218,116,123,.12)">🚫</span><div class="min-w-0 flex-1"><span class="mastreo-rule-meta" style="color:#d77b86" x-text="'RESTRICTION / '+String(index+1).padStart(2,'0')"></span><h3 class="mastreo-rule-title" x-html="highlightMatch(rule.title,debouncedQuery)"></h3></div><button class="mastreo-icon-button" :class="{'is-pinned':isRulePinned(rule.id)}" @click="togglePinRule(rule.id)">♧</button></div><p class="mastreo-rule-desc" x-html="highlightMatch(rule.desc,debouncedQuery)"></p><div class="mastreo-rule-footer"><span>VEHICLE POLICY</span><span>MASTREO</span></div></article></template>
+                <template x-for="(rule,index) in filteredBannedCars" :key="rule.id"><article class="mastreo-rule-card" :id="'rule-'+rule.id" :style="`--i:${index}`"><div class="mastreo-rule-top"><span class="mastreo-rule-icon" style="background:rgba(218,116,123,.12)">🚫</span><div class="min-w-0 flex-1"><span class="mastreo-rule-meta" style="color:#d77b86" x-text="'RESTRICTION / '+String(index+1).padStart(2,'0')"></span><h3 class="mastreo-rule-title" x-html="highlightMatch(rule.title,debouncedQuery)"></h3></div><button type="button" class="mastreo-icon-button" :class="{'is-pinned':isRulePinned(rule.id)}" @click="togglePinRule(rule.id)" :aria-pressed="isRulePinned(rule.id)" :aria-label="isRulePinned(rule.id)?'Hapus dari aturan tersimpan':'Simpan aturan'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.75 4.75A1.75 1.75 0 0 1 8.5 3h7A1.75 1.75 0 0 1 17.25 4.75V21L12 17.5 6.75 21V4.75Z"/></svg></button></div><p class="mastreo-rule-desc" x-html="highlightMatch(rule.desc,debouncedQuery)"></p><div class="mastreo-rule-footer"><span>VEHICLE POLICY</span><span>MASTREO</span></div></article></template>
                 <div class="mastreo-empty" x-show="filteredBannedCars.length===0" x-cloak><strong>Tidak ada hasil untuk filter ini.</strong><button class="mastreo-button" style="margin-top:14px" @click="resetAllRuleFilters()">Reset filter</button></div>
               </div></template>
               <template x-if="activeRuleTab==='discord'"><div class="mastreo-rule-grid" :class="{'is-filtering':isFiltering}">
-                <template x-for="(rule,index) in filteredDiscordRules" :key="rule.id"><article class="mastreo-rule-card" :id="'rule-'+rule.id" :style="`--i:${index}`" :class="{'!border-violet-400/60':openAccordion===rule.id}"><div class="mastreo-rule-top"><span class="mastreo-rule-icon" x-text="rule.icon"></span><div class="min-w-0 flex-1"><span class="mastreo-rule-meta" x-text="'DISCORD / '+String(index+1).padStart(2,'0')"></span><h3 class="mastreo-rule-title" x-html="highlightMatch(rule.title,debouncedQuery)"></h3></div><div class="mastreo-rule-actions"><button class="mastreo-icon-button" :class="{'is-pinned':isRulePinned(rule.id)}" @click.stop="togglePinRule(rule.id)">♧</button><button class="mastreo-icon-button" @click="toggleAccordion(rule.id,$event)" :aria-expanded="openAccordion===rule.id">⌄</button></div></div><p class="mastreo-rule-desc" x-html="highlightMatch(rule.desc,debouncedQuery)"></p><div class="mastreo-rule-detail" :class="{'open':openAccordion===rule.id}"><div class="mastreo-rule-detail-inner"><p x-html="highlightMatch(rule.detail,debouncedQuery)"></p><div class="mastreo-rule-footer"><span>COMMUNITY STANDARD</span><button @click="copyToClipboard('['+rule.title+'] '+rule.desc+' — '+rule.detail,'Aturan Discord disalin')" style="color:var(--m-accent)">SALIN ↗</button></div></div></div></article></template>
+                <template x-for="(rule,index) in filteredDiscordRules" :key="rule.id"><article class="mastreo-rule-card" :id="'rule-'+rule.id" :style="`--i:${index}`" :class="{'!border-violet-400/60':openAccordion===rule.id}"><div class="mastreo-rule-top"><span class="mastreo-rule-icon" x-text="rule.icon"></span><div class="min-w-0 flex-1"><span class="mastreo-rule-meta" x-text="'DISCORD / '+String(index+1).padStart(2,'0')"></span><h3 class="mastreo-rule-title" x-html="highlightMatch(rule.title,debouncedQuery)"></h3></div><div class="mastreo-rule-actions"><button type="button" class="mastreo-icon-button" :class="{'is-pinned':isRulePinned(rule.id)}" @click.stop="togglePinRule(rule.id)" :aria-pressed="isRulePinned(rule.id)" :aria-label="isRulePinned(rule.id)?'Hapus dari aturan tersimpan':'Simpan aturan'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.75 4.75A1.75 1.75 0 0 1 8.5 3h7A1.75 1.75 0 0 1 17.25 4.75V21L12 17.5 6.75 21V4.75Z"/></svg></button><button type="button" class="mastreo-icon-button mastreo-rule-toggle" :class="{'is-open':openAccordion===rule.id}" @click="toggleAccordion(rule.id,$event)" :aria-expanded="openAccordion===rule.id" :aria-label="openAccordion===rule.id?'Tutup detail aturan':'Buka detail aturan'"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></div></div><p class="mastreo-rule-desc" x-html="highlightMatch(rule.desc,debouncedQuery)"></p><div class="mastreo-rule-detail" :class="{'open':openAccordion===rule.id}"><div class="mastreo-rule-detail-inner"><p x-html="highlightMatch(rule.detail,debouncedQuery)"></p><div class="mastreo-rule-footer"><span>COMMUNITY STANDARD</span><button @click="copyToClipboard('['+rule.title+'] '+rule.desc+' — '+rule.detail,'Aturan Discord disalin')" style="color:var(--m-accent)">SALIN ↗</button></div></div></div></article></template>
                 <div class="mastreo-empty" x-show="filteredDiscordRules.length===0" x-cloak><strong>Aturan Discord tidak ditemukan.</strong><button class="mastreo-button" style="margin-top:14px" @click="resetAllRuleFilters()">Reset filter</button></div>
               </div></template>
             </div>
