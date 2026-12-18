@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#050814">
-    <title>The Mastreo — City Stories, Shared</title>
+    <title>The Mastreo — Signature Edition</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1919,6 +1919,392 @@
 
 </style>
     <link rel="preconnect" href="https://i.imgur.com" crossorigin>
+
+<style id="mastreo-signature-refinement">
+/* ===============================================================
+   THE MASTREO — SIGNATURE MOTION & VISUAL REFINEMENT
+   A layered polish pass: restrained light, richer depth, fluid motion.
+   =============================================================== */
+:root {
+  --m-ease: cubic-bezier(.22, 1, .36, 1);
+  --m-spring: cubic-bezier(.18, .92, .24, 1.12);
+  --m-soft: cubic-bezier(.2, .7, .2, 1);
+}
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 118px;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  isolation: isolate;
+  background-attachment: fixed;
+  transition: background-color .8s var(--m-ease), color .65s var(--m-ease);
+}
+body::before {
+  opacity: .52;
+  transform-origin: 50% 40%;
+  animation: mastreoAmbientDrift 34s ease-in-out infinite alternate;
+}
+html.dark body::before { opacity: .72; }
+body::after {
+  opacity: .09;
+  background-size: 88px 88px;
+  animation: mastreoGridBreath 18s ease-in-out infinite alternate;
+}
+@keyframes mastreoAmbientDrift {
+  0% { transform: translate3d(-1.2%, -.6%, 0) scale(1); }
+  50% { transform: translate3d(1.1%, .8%, 0) scale(1.035); }
+  100% { transform: translate3d(-.3%, 1.1%, 0) scale(1.015); }
+}
+@keyframes mastreoGridBreath { from { opacity:.055; } to { opacity:.12; } }
+
+/* Header: balanced columns, optical centering, calm active indicator. */
+.mastreo-header { padding-inline: clamp(12px, 3.2vw, 48px); }
+.mastreo-header-inner {
+  width: 100%;
+  max-width: 1460px;
+  min-height: 78px;
+  grid-template-columns: minmax(0,1fr) minmax(390px,auto) minmax(0,1fr);
+  gap: clamp(12px, 1.8vw, 26px);
+  padding: 11px 15px 11px 19px;
+  border-radius: 28px;
+  background: color-mix(in srgb, var(--m-surface) 88%, transparent);
+  box-shadow: 0 16px 48px rgba(42,32,82,.085), inset 0 1px 0 rgba(255,255,255,.62);
+  transition: min-height .65s var(--m-ease), padding .65s var(--m-ease), border-radius .65s var(--m-ease), box-shadow .65s var(--m-ease), background .65s var(--m-ease);
+}
+html.dark .mastreo-header-inner {
+  box-shadow: 0 20px 58px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.075);
+}
+.mastreo-header.is-scrolled .mastreo-header-inner {
+  min-height: 66px;
+  padding-top: 7px;
+  padding-bottom: 7px;
+  border-radius: 23px;
+  box-shadow: 0 18px 52px rgba(42,32,82,.13), inset 0 1px 0 rgba(255,255,255,.48);
+}
+html.dark .mastreo-header.is-scrolled .mastreo-header-inner { box-shadow: 0 21px 60px rgba(0,0,0,.4), inset 0 1px 0 rgba(255,255,255,.075); }
+.mastreo-brand-mark { width: 46px; height: 46px; border-radius: 17px; box-shadow: 0 9px 26px rgba(133,112,215,.24); }
+.mastreo-brand-mark img { border-radius: 15px; }
+.mastreo-brand-name { font-size: 15px; }
+.mastreo-top-nav {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  width: min(100%, 540px);
+  min-width: 390px;
+  gap: 3px;
+  padding: 5px;
+  justify-self: center;
+}
+.mastreo-top-nav button {
+  min-width: 0;
+  min-height: 42px;
+  padding: 10px 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-size: 11px;
+  letter-spacing: -.005em;
+  transition: color .35s var(--m-ease), transform .5s var(--m-spring), letter-spacing .35s var(--m-ease);
+}
+.mastreo-top-nav button.active { letter-spacing: .005em; }
+.mastreo-top-indicator {
+  width: calc((100% - 10px) / 4);
+  border-radius: 999px;
+  transition: transform .82s var(--m-spring), background .45s var(--m-ease), box-shadow .6s var(--m-ease);
+}
+.mastreo-header-actions { min-width: 0; gap: 8px; }
+.mastreo-live-pill { min-height: 42px; padding-inline: 13px; gap: 8px; letter-spacing: .045em; }
+.mastreo-action { width: 42px; height: 42px; flex: 0 0 auto; }
+.mastreo-action:active { transform: scale(.92); }
+.mastreo-progress { height: 2.5px; background-size: 220% 100%; animation: mastreoProgressShimmer 7s linear infinite; box-shadow: 0 0 16px rgba(142,124,219,.22); }
+@keyframes mastreoProgressShimmer { to { background-position: 220% 0; } }
+
+/* Main canvas and editorial rhythm. */
+.mastreo-shell { max-width: 1480px; padding-top: 150px; padding-bottom: 72px; }
+.mastreo-page { min-height: 58vh; animation: mastreoPageGlide .88s var(--m-ease) both; }
+@keyframes mastreoPageGlide {
+  0% { opacity:0; transform:translate3d(0,25px,0) scale(.992); filter:blur(6px); }
+  72% { opacity:1; filter:blur(0); }
+  100% { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+}
+.mastreo-heading { letter-spacing: -.078em; line-height: .96; }
+.mastreo-lead { line-height: 1.92; }
+.mastreo-section-top { margin-bottom: 32px; }
+.mastreo-kicker { letter-spacing: .19em; }
+.mastreo-section-index { opacity: .82; }
+
+/* Hero surface: depth, soft light and a gently responsive atmosphere. */
+.mastreo-hero {
+  min-height: clamp(610px, 63vw, 790px);
+  padding: clamp(38px, 6vw, 94px);
+  border-radius: clamp(32px, 4.7vw, 58px);
+  border-color: rgba(207,195,255,.22);
+  box-shadow: 0 38px 110px rgba(27,20,58,.23), inset 0 1px 0 rgba(255,255,255,.16);
+  transform: translateZ(0);
+}
+.mastreo-hero::after {
+  background:
+    radial-gradient(ellipse at var(--hero-pointer-x,76%) var(--hero-pointer-y,34%), rgba(175,151,246,.27), transparent 35%),
+    radial-gradient(ellipse at 88% 92%, rgba(103,202,210,.17), transparent 36%),
+    linear-gradient(0deg, rgba(6,7,20,.33), transparent 42%);
+  transition: background-position .8s var(--m-ease), opacity .8s var(--m-ease);
+}
+.mastreo-hero-art { width: 82%; }
+.mastreo-hero-art img {
+  will-change: transform, filter;
+  backface-visibility: hidden;
+  animation: mastreoHeroFloat 42s cubic-bezier(.45,0,.55,1) infinite alternate !important;
+  transition: filter 1s var(--m-ease), opacity 1s var(--m-ease);
+}
+@keyframes mastreoHeroFloat {
+  0% { transform: scale(1.045) translate3d(0,0,0); }
+  50% { transform: scale(1.085) translate3d(-.55%,-.35%,0); }
+  100% { transform: scale(1.12) translate3d(-1.1%,-.7%,0); }
+}
+.mastreo-hero-copy { max-width: 720px; }
+.mastreo-hero-eyebrow { padding: 10px 15px; letter-spacing: .15em; }
+.mastreo-hero h1 { font-size: clamp(3.5rem, 7.7vw, 7.6rem); letter-spacing: -.09em; line-height: .91; }
+.mastreo-hero-copy p { font-size: clamp(14px,1.24vw,17px); line-height: 1.95; }
+.mastreo-hero-ctas { margin-top: 34px; gap: 13px; }
+.mastreo-hero .mastreo-button { min-height: 52px; padding-inline: 23px; }
+.mastreo-hero-side {
+  border-radius: 20px;
+  backdrop-filter: blur(24px) saturate(155%);
+  box-shadow: 0 20px 48px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.12);
+  animation: mastreoSideFloat 8s ease-in-out infinite;
+}
+@keyframes mastreoSideFloat { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-7px)} }
+.mastreo-hero-stamp { border-color:rgba(231,219,255,.38); box-shadow:0 0 40px rgba(159,137,226,.13),inset 0 0 30px rgba(255,255,255,.035); }
+.mastreo-hero-stamp::after { content:""; position:absolute; inset:-9px; border:1px solid rgba(224,213,255,.14); border-radius:50%; animation:mastreoStampPulse 5.5s ease-in-out infinite; }
+@keyframes mastreoStampPulse { 0%,100%{transform:scale(.97);opacity:.5} 50%{transform:scale(1.055);opacity:1} }
+html:not(.dark) .mastreo-hero { box-shadow:0 34px 100px rgba(78,62,133,.15),inset 0 1px 0 rgba(255,255,255,.85) !important; }
+
+/* A slow-running signature strip and values cards. */
+.mastreo-marquee { padding-block: 19px; margin: 30px 0 86px; }
+.mastreo-marquee-track { animation-duration: 46s; letter-spacing: .2em; }
+.mastreo-intro-grid { grid-template-columns: minmax(240px,.72fr) minmax(0,1.28fr); gap: clamp(28px,5.2vw,82px); margin-bottom: 88px; }
+.mastreo-intro-title { top: 132px; }
+.mastreo-intro-title p { max-width: 405px; font-size: 14px; line-height: 2; }
+.mastreo-values-grid { gap: 16px; }
+.mastreo-value {
+  min-height: 250px;
+  padding: clamp(23px,3vw,37px);
+  border-radius: 30px;
+  box-shadow: 0 16px 44px rgba(52,42,93,.065), inset 0 1px 0 rgba(255,255,255,.56);
+  transform-style: preserve-3d;
+  perspective: 1100px;
+  will-change: transform;
+}
+.mastreo-value:nth-child(1),.mastreo-value:nth-child(4) { min-height: 292px; }
+.mastreo-value-icon { width:52px;height:52px;border-radius:18px;box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 8px 22px rgba(116,96,184,.08); }
+.mastreo-value-index { margin-top:24px; }
+.mastreo-value h3 { font-size:clamp(19px,2vw,25px); }
+.mastreo-value p { max-width:38ch; line-height:1.9; }
+.mastreo-value::after,.mastreo-rule-card::after,.mastreo-info-panel::after,.mastreo-step::after,.mastreo-session-card::after {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit; opacity:0;
+  background:radial-gradient(420px circle at var(--spot-x,50%) var(--spot-y,0%),rgba(160,139,235,.15),transparent 62%);
+  transition:opacity .55s var(--m-ease);
+}
+.mastreo-value:hover::after,.mastreo-rule-card:hover::after,.mastreo-info-panel:hover::after,.mastreo-step:hover::after,.mastreo-session-card:hover::after { opacity:1; }
+.mastreo-manifesto { margin-top: 8px; padding:clamp(34px,5.3vw,68px); border-radius:38px; box-shadow:0 30px 84px rgba(43,30,87,.16),inset 0 1px 0 rgba(255,255,255,.12); }
+.mastreo-manifesto h2 { max-width: 850px; letter-spacing:-.075em; }
+
+/* Rulebook: clear hierarchy, polished search and responsive cards. */
+.mastreo-page-header { gap:28px; margin-bottom:42px; }
+.mastreo-page-header-copy { max-width:810px; }
+.mastreo-page-count { min-width:120px; padding:12px 0 8px 22px; border-left:1px solid var(--m-line); }
+.mastreo-page-count strong { font-size:48px; line-height:1; }
+.mastreo-tools { padding:13px; border-radius:26px; box-shadow:0 16px 46px rgba(46,37,82,.075),inset 0 1px 0 rgba(255,255,255,.45); }
+.mastreo-search { border-radius:18px; transition:border-color .4s,box-shadow .45s,background .4s; }
+.mastreo-search:focus-within { box-shadow:0 0 0 4px rgba(133,113,210,.1),0 12px 28px rgba(89,72,147,.08); }
+.mastreo-search input { outline:0 !important; box-shadow:none !important; }
+.mastreo-rule-tabs { padding:5px; border-radius:18px; }
+.mastreo-rule-tabs button { border-radius:14px; transition:background .42s var(--m-ease),color .35s,transform .45s var(--m-spring); }
+.mastreo-rule-grid { gap:15px; }
+.mastreo-rule-card {
+  position:relative; isolation:isolate; overflow:hidden; padding:22px; border-radius:25px;
+  box-shadow:0 14px 40px rgba(49,39,84,.055),inset 0 1px 0 rgba(255,255,255,.5);
+  transform-style:preserve-3d; will-change:transform;
+}
+.mastreo-rule-card:hover { transform:perspective(1000px) translateY(-5px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) !important; }
+.mastreo-rule-icon { width:46px;height:46px;border-radius:16px;box-shadow:inset 0 1px 0 rgba(255,255,255,.45); }
+.mastreo-rule-title { font-size:14px; line-height:1.45; }
+.mastreo-rule-desc { font-size:12.5px; line-height:1.9; }
+.mastreo-rule-detail p { line-height:1.95; }
+
+/* Recruitment, steps and portal: same material language across every tab. */
+.mastreo-recruit-hero,.mastreo-session-banner {
+  border-radius:38px !important;
+  box-shadow:0 30px 86px rgba(43,31,85,.15),inset 0 1px 0 rgba(255,255,255,.16);
+  isolation:isolate;
+}
+.mastreo-recruit-hero::before,.mastreo-session-banner::after {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none; opacity:.36;
+  background:radial-gradient(ellipse at 80% 14%,rgba(183,164,255,.4),transparent 35%),radial-gradient(ellipse at 14% 100%,rgba(111,206,211,.18),transparent 42%);
+}
+html:not(.dark) .mastreo-recruit-hero,html:not(.dark) .mastreo-session-banner {
+  box-shadow:0 28px 76px rgba(75,60,129,.105),inset 0 1px 0 rgba(255,255,255,.82) !important;
+}
+.mastreo-recruit-hero h2,.mastreo-session-banner h2 { letter-spacing:-.082em; }
+.mastreo-recruit-orbit { box-shadow:0 0 75px rgba(154,132,226,.12),inset 0 0 55px rgba(255,255,255,.04); }
+.mastreo-orbit-core { box-shadow:0 0 70px rgba(156,137,226,.43),inset 0 1px 0 rgba(255,255,255,.56); animation:mastreoCoreBreath 5.6s ease-in-out infinite; }
+@keyframes mastreoCoreBreath { 0%,100%{transform:rotate(-8deg) scale(1)} 50%{transform:rotate(-3deg) scale(1.055)} }
+.mastreo-info-panel,.mastreo-step,.mastreo-session-card {
+  position:relative; isolation:isolate; overflow:hidden;
+  box-shadow:0 16px 46px rgba(52,42,93,.065),inset 0 1px 0 rgba(255,255,255,.55);
+  transform-style:preserve-3d; will-change:transform;
+}
+.mastreo-info-panel:hover,.mastreo-step:hover,.mastreo-session-card:hover { transform:perspective(1000px) translateY(-5px) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) !important; }
+.mastreo-info-panel h3 { letter-spacing:-.055em; }
+.mastreo-steps { gap:14px; }
+.mastreo-step { min-height:190px; padding:26px; border-radius:26px; }
+.mastreo-step-number { display:inline-flex; padding:7px 10px; border-radius:999px; background:rgba(132,112,210,.09); }
+.mastreo-step h4 { margin-top:25px; letter-spacing:-.035em; }
+.mastreo-session-banner { padding:clamp(32px,5.2vw,62px); }
+.mastreo-session-cards { gap:17px; }
+.mastreo-session-card { padding:30px; border-radius:28px; }
+.mastreo-discord-mark { box-shadow:0 27px 68px rgba(66,74,190,.32),inset 0 1px 0 rgba(255,255,255,.48); }
+.mastreo-invite-bar { border-radius:24px; box-shadow:0 14px 36px rgba(52,42,93,.055),inset 0 1px 0 rgba(255,255,255,.5); }
+
+/* Buttons and shared controls: soft sheen, not aggressive glow. */
+.mastreo-button,.mastreo-action,.mastreo-icon-button,.mastreo-footer-top,.mastreo-discord-action,.mastreo-theme-option {
+  transition-timing-function:var(--m-spring);
+}
+.mastreo-button { min-height:49px; box-shadow:0 8px 24px rgba(67,54,122,.045),inset 0 1px 0 rgba(255,255,255,.5); }
+.mastreo-button::after {
+  content:""; position:absolute; top:-1px; bottom:-1px; left:-80%; width:45%; pointer-events:none;
+  background:linear-gradient(105deg,transparent,rgba(255,255,255,.22),transparent);
+  transform:skewX(-18deg); transition:left .8s var(--m-ease);
+}
+.mastreo-button { position:relative; overflow:hidden; }
+.mastreo-button:hover::after { left:140%; }
+.mastreo-button.primary { box-shadow:0 13px 32px rgba(119,100,202,.25),inset 0 1px 0 rgba(255,255,255,.42); }
+.mastreo-button:active,.mastreo-action:active,.mastreo-discord-action:active { transform:scale(.965); }
+.mastreo-action { backdrop-filter:blur(16px); }
+.mastreo-footer { padding-top:30px; margin-top:90px; }
+.mastreo-footer-logo { box-shadow:0 8px 22px rgba(130,111,207,.18); }
+
+/* Gateway: a deliberate opening sequence, steady geometry and cinematic image. */
+.mastreo-gateway {
+  background:#080914;
+  padding:clamp(16px,3vw,38px);
+  isolation:isolate;
+}
+.mastreo-gateway::before {
+  opacity:.58;
+  background:radial-gradient(ellipse at 12% 18%,rgba(119,93,207,.38),transparent 42%),radial-gradient(ellipse at 88% 82%,rgba(76,166,177,.23),transparent 38%),linear-gradient(135deg,#080914 0%,#17152e 56%,#102a34 100%);
+  background-size:140% 140%; animation:mastreoGatewayAmbient 22s ease-in-out infinite alternate;
+}
+@keyframes mastreoGatewayAmbient { from{background-position:0% 0%} to{background-position:100% 100%} }
+.mastreo-gateway-card {
+  width:min(1080px,100%); gap:clamp(24px,4.4vw,52px); padding:clamp(24px,4.3vw,54px);
+  border-radius:38px; background:rgba(15,14,35,.77); border-color:rgba(226,215,255,.23);
+  box-shadow:0 46px 120px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.13);
+  backdrop-filter:blur(32px) saturate(140%);
+}
+.mastreo-gateway-art { min-height:350px; border-radius:30px; box-shadow:0 28px 74px rgba(0,0,0,.26); }
+.mastreo-gateway-art img { transform:scale(1.025); transition:transform 1.4s var(--m-ease),filter 1s var(--m-ease); }
+.mastreo-gateway-card:hover .mastreo-gateway-art img { transform:scale(1.075); }
+.mastreo-gateway-art::before { content:""; position:absolute; z-index:1; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 55%,rgba(8,7,22,.58)); }
+.mastreo-gateway-copy h2 { line-height:.95; }
+.mastreo-boot-track { height:5px; border-radius:99px; background:rgba(255,255,255,.11); box-shadow:inset 0 1px 3px rgba(0,0,0,.18); }
+.mastreo-boot-fill { background-size:180% 100%; animation:mastreoBootGlow 3.8s linear infinite; box-shadow:0 0 18px rgba(155,130,233,.45); }
+@keyframes mastreoBootGlow { to{background-position:180% 0} }
+.mastreo-theme-option { border-radius:19px; min-height:68px; backdrop-filter:blur(12px); }
+.mastreo-theme-option:focus-visible { outline:2px solid #bca9ff; outline-offset:3px; }
+
+/* Discord sheet: balanced surface and soft state transition. */
+.mastreo-discord-layer { backdrop-filter:blur(14px) saturate(125%); }
+.mastreo-discord-backdrop { background:rgba(7,7,19,.62); backdrop-filter:blur(13px); }
+.mastreo-discord-dialog {
+  border-radius:34px; padding:clamp(25px,4.4vw,42px);
+  box-shadow:0 42px 125px rgba(14,10,38,.38),inset 0 1px 0 rgba(255,255,255,.72);
+  backdrop-filter:blur(30px) saturate(145%);
+}
+html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25,50,.98),rgba(18,20,38,.98)); box-shadow:0 46px 130px rgba(0,0,0,.58),inset 0 1px 0 rgba(255,255,255,.09); }
+.mastreo-discord-symbol { box-shadow:0 14px 35px rgba(122,100,205,.17),inset 0 1px 0 rgba(255,255,255,.5); }
+.mastreo-discord-stage { min-height:218px; height:218px; }
+.mastreo-countdown { filter:drop-shadow(0 12px 25px rgba(127,104,207,.14)); }
+.mastreo-countdown-number { font-variant-numeric:tabular-nums; }
+.mastreo-discord-progress { height:5px; border-radius:99px; overflow:hidden; }
+.mastreo-discord-progress > span { border-radius:inherit; box-shadow:0 0 14px rgba(138,119,219,.35); }
+.mastreo-discord-actions { gap:10px; }
+.mastreo-discord-action { min-height:48px; border-radius:999px; }
+.mastreo-discord-action.primary { box-shadow:0 12px 26px rgba(111,93,193,.2),inset 0 1px 0 rgba(255,255,255,.34); }
+
+/* Scroll reveal: content enters with a small amount of depth, never a hard pop. */
+.mastreo-reveal {
+  opacity:0; transform:translate3d(0,24px,0) scale(.988); filter:blur(5px);
+  transition:opacity .85s var(--m-ease),transform .9s var(--m-spring),filter .85s var(--m-ease);
+  transition-delay:var(--reveal-delay,0ms);
+  will-change:opacity,transform,filter;
+}
+.mastreo-reveal.is-visible { opacity:1; transform:translate3d(0,0,0) scale(1); filter:blur(0); }
+
+/* Cursor-driven tilt and spotlight are enabled only on precise pointers. */
+@media (hover:hover) and (pointer:fine) {
+  .mastreo-value:hover,.mastreo-rule-card:hover,.mastreo-info-panel:hover,.mastreo-step:hover,.mastreo-session-card:hover {
+    transform:perspective(1100px) translate3d(0,-5px,0) rotateX(var(--tilt-y,0deg)) rotateY(var(--tilt-x,0deg)) scale(1.004) !important;
+  }
+  .mastreo-value,.mastreo-rule-card,.mastreo-info-panel,.mastreo-step,.mastreo-session-card { transition:transform .55s var(--m-spring),border-color .4s,box-shadow .55s var(--m-ease); }
+}
+
+/* Responsive refinement. */
+@media (max-width:1180px) {
+  .mastreo-header-inner { grid-template-columns:minmax(0,1fr) minmax(370px,auto) minmax(0,1fr); gap:10px; }
+  .mastreo-top-nav { min-width:370px; }
+  .mastreo-top-nav button { padding-inline:6px; font-size:10px; }
+  .mastreo-live-pill { display:none; }
+  .mastreo-header-actions { justify-self:end; }
+}
+@media (max-width:920px) {
+  .mastreo-header-inner { grid-template-columns:minmax(0,1fr) auto; }
+  .mastreo-top-nav { display:none !important; }
+  .mastreo-shell { padding-top:28px; }
+  .mastreo-hero { min-height:680px; }
+  .mastreo-intro-grid { grid-template-columns:1fr; gap:24px; }
+  .mastreo-intro-title { position:static; }
+  .mastreo-recruit-hero,.mastreo-session-banner { gap:22px; }
+}
+@media (max-width:640px) {
+  .mastreo-shell { padding-inline:14px; }
+  .mastreo-hero { min-height:650px; padding:25px 20px 25px; border-radius:28px; }
+  .mastreo-hero h1 { font-size:clamp(3.0rem,14.2vw,4.8rem); }
+  .mastreo-hero-copy p { line-height:1.8; }
+  .mastreo-hero-stamp { width:66px;height:66px; }
+  .mastreo-hero-side { max-width:calc(100% - 20px); }
+  .mastreo-recruit-hero,.mastreo-session-banner { border-radius:28px !important; }
+  .mastreo-page-count { border:0; padding:0; }
+  .mastreo-values-grid { grid-template-columns:1fr; }
+  .mastreo-info-panel,.mastreo-step,.mastreo-session-card { border-radius:22px; }
+  .mastreo-discord-dialog { border-radius:27px; }
+  .mastreo-discord-stage { height:210px; min-height:210px; }
+}
+@media (max-width:380px) {
+  .mastreo-header-inner { padding-inline:8px; }
+  .mastreo-brand { gap:8px; }
+  .mastreo-brand-mark { width:34px;height:34px;border-radius:12px; }
+  .mastreo-brand-name { font-size:12px; }
+  .mastreo-header-actions { gap:4px; }
+  .mastreo-action { width:33px;height:33px; }
+  .mastreo-hero { min-height:630px; padding-inline:17px; }
+  .mastreo-hero h1 { font-size:clamp(2.75rem,13.5vw,3.6rem); }
+  .mastreo-theme-picker { grid-template-columns:1fr; }
+  .mastreo-discord-actions { grid-template-columns:1fr; }
+}
+@media (prefers-reduced-motion:reduce) {
+  *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; }
+  .mastreo-reveal { opacity:1 !important; transform:none !important; filter:none !important; }
+}
+@media (max-height:640px) and (min-width:761px) {
+  .mastreo-gateway { align-items:start; }
+  .mastreo-gateway-card { margin-block:auto; }
+  .mastreo-gateway-art { min-height:250px; }
+}
+
+</style>
 </head>
 <body x-data="appData()" x-init="initApp()"
       @scroll.window="handleScroll()"
@@ -2150,7 +2536,7 @@
 
     <!-- MAIN CONTENT / COMPLETE REDESIGN -->
     <div class="ios-viewport-shell" :style="getViewportShellStyle()">
-      <main class="mastreo-shell ios-stage" id="main-content" :class="{{'is-dragging':isSwipingHorizontal}}" :style="getMainStageStyle()">
+      <main class="mastreo-shell ios-stage" id="main-content" :class="{'is-dragging':isSwipingHorizontal}" :style="getMainStageStyle()">
         <!-- 01 / INTRO -->
         <template x-if="activeTab==='pendahuluan'">
           <div class="mastreo-page">
@@ -3866,5 +4252,103 @@
             };
         }
     </script>
+
+<script id="mastreo-signature-motion">
+/* The Mastreo — small, progressive motion enhancements. */
+(() => {
+  const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // Progressive reveal is applied only when IntersectionObserver is available.
+  if ('IntersectionObserver' in window && !reducedMotion) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -5% 0px' });
+
+    const revealSelector = '.mastreo-value, .mastreo-rule-card, .mastreo-info-panel, .mastreo-step, .mastreo-session-card, .mastreo-manifesto';
+    const prepareReveals = (root) => {
+      if (!(root instanceof Element || root instanceof Document)) return;
+      const nodes = [];
+      if (root instanceof Element && root.matches(revealSelector)) nodes.push(root);
+      root.querySelectorAll?.(revealSelector).forEach((node) => nodes.push(node));
+      nodes.forEach((node, index) => {
+        if (node.dataset.motionReady === 'true') return;
+        node.dataset.motionReady = 'true';
+        node.classList.add('mastreo-reveal');
+        node.style.setProperty('--reveal-delay', `${(index % 6) * 55}ms`);
+        revealObserver.observe(node);
+      });
+    };
+
+    prepareReveals(document);
+    const mutationObserver = new MutationObserver((records) => {
+      records.forEach((record) => record.addedNodes.forEach((node) => {
+        if (node.nodeType === Node.ELEMENT_NODE) prepareReveals(node);
+      }));
+    });
+    mutationObserver.observe(document.body, { childList: true, subtree: true });
+  }
+
+  if (!finePointer || reducedMotion) return;
+
+  let activeFrame = 0;
+  let pendingEvent = null;
+  const cardsSelector = '.mastreo-value, .mastreo-rule-card, .mastreo-info-panel, .mastreo-step, .mastreo-session-card';
+
+  const updatePointerEffects = () => {
+    activeFrame = 0;
+    const event = pendingEvent;
+    if (!event) return;
+
+    const hero = event.target.closest?.('.mastreo-hero');
+    if (hero) {
+      const rect = hero.getBoundingClientRect();
+      const x = Math.max(0, Math.min(100, ((event.clientX - rect.left) / rect.width) * 100));
+      const y = Math.max(0, Math.min(100, ((event.clientY - rect.top) / rect.height) * 100));
+      hero.style.setProperty('--hero-pointer-x', `${x}%`);
+      hero.style.setProperty('--hero-pointer-y', `${y}%`);
+    }
+
+    const card = event.target.closest?.(cardsSelector);
+    if (card) {
+      const rect = card.getBoundingClientRect();
+      const px = (event.clientX - rect.left) / Math.max(1, rect.width);
+      const py = (event.clientY - rect.top) / Math.max(1, rect.height);
+      const tiltX = (px - .5) * 2.2;
+      const tiltY = (.5 - py) * 2.2;
+      card.style.setProperty('--tilt-x', `${tiltX.toFixed(2)}deg`);
+      card.style.setProperty('--tilt-y', `${tiltY.toFixed(2)}deg`);
+      card.style.setProperty('--spot-x', `${(px * 100).toFixed(1)}%`);
+      card.style.setProperty('--spot-y', `${(py * 100).toFixed(1)}%`);
+    }
+  };
+
+  document.addEventListener('pointermove', (event) => {
+    if (event.pointerType && event.pointerType !== 'mouse') return;
+    pendingEvent = event;
+    if (!activeFrame) activeFrame = requestAnimationFrame(updatePointerEffects);
+  }, { passive: true });
+
+  document.addEventListener('pointerout', (event) => {
+    const card = event.target.closest?.(cardsSelector);
+    if (card && !card.contains(event.relatedTarget)) {
+      card.style.setProperty('--tilt-x', '0deg');
+      card.style.setProperty('--tilt-y', '0deg');
+      card.style.setProperty('--spot-x', '50%');
+      card.style.setProperty('--spot-y', '0%');
+    }
+    const hero = event.target.closest?.('.mastreo-hero');
+    if (hero && !hero.contains(event.relatedTarget)) {
+      hero.style.setProperty('--hero-pointer-x', '76%');
+      hero.style.setProperty('--hero-pointer-y', '34%');
+    }
+  }, { passive: true });
+})();
+
+</script>
 </body>
 </html>
