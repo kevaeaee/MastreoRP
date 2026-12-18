@@ -2631,22 +2631,35 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
   .mastreo-theme-option strong { font-size:11px !important; letter-spacing:-.01em; }
   .mastreo-theme-option small { max-width:190px; color:rgba(242,237,255,.57) !important; font-size:9px !important; line-height:1.45; white-space:normal; }
   .mastreo-theme-selected-mark { position:absolute; top:10px; right:10px; width:19px; height:19px; display:grid; place-items:center; border-radius:50%; background:#b9a8f4; color:#19142c; font:800 11px 'Inter',sans-serif; box-shadow:0 2px 10px rgba(185,168,244,.22); }
-  .mastreo-performance-option { display:flex; align-items:center; gap:12px; min-width:0; margin-top:12px; padding:13px 14px; border:1px solid rgba(230,222,255,.14); border-radius:18px; background:rgba(255,255,255,.045); cursor:pointer; transition:border-color .3s ease,background .3s ease,transform .3s ease; }
-  .mastreo-performance-option:hover { border-color:rgba(159,211,207,.42); background:rgba(255,255,255,.075); }
-  .mastreo-performance-option.is-enabled { border-color:rgba(126,210,198,.5); background:linear-gradient(120deg,rgba(91,182,172,.13),rgba(135,111,207,.1)); }
-  .mastreo-performance-input { appearance:none; -webkit-appearance:none; position:relative; flex:0 0 20px; width:20px; height:20px; margin:0; border:1.5px solid rgba(236,229,255,.42); border-radius:6px; background:rgba(255,255,255,.07); cursor:pointer; transition:background .2s ease,border-color .2s ease,transform .2s ease; }
-  .mastreo-performance-input:checked { border-color:#8ed0c6; background:#8ed0c6; }
-  .mastreo-performance-input:checked::after { content:""; position:absolute; left:5px; top:2px; width:6px; height:10px; border:solid #122624; border-width:0 2px 2px 0; transform:rotate(45deg); }
-  .mastreo-performance-input:focus-visible { outline:2px solid #bba9ff; outline-offset:3px; }
-  .mastreo-performance-copy { display:block; flex:1; min-width:0; }
-  .mastreo-performance-heading { display:flex; align-items:center; flex-wrap:wrap; gap:7px; }
-  .mastreo-performance-heading strong { color:#f6f3ff; font:800 11px 'Plus Jakarta Sans',sans-serif; }
-  .mastreo-recommended-label { padding:3px 6px; border-radius:999px; background:rgba(127,205,194,.12); color:#9bd6cc; font:700 7px 'JetBrains Mono',monospace; letter-spacing:.07em; }
-  .mastreo-performance-copy small { display:block; margin-top:5px; color:rgba(237,231,255,.57); font:500 9px/1.55 'Inter',sans-serif; }
-  .mastreo-performance-state { width:31px; height:18px; flex:0 0 31px; display:flex; align-items:center; padding:2px; border-radius:999px; background:rgba(255,255,255,.16); transition:background .25s ease; }
-  .mastreo-performance-state span { width:14px; height:14px; border-radius:50%; background:#eee9fa; box-shadow:0 1px 4px rgba(0,0,0,.2); transition:transform .25s cubic-bezier(.22,1,.36,1); }
-  .mastreo-performance-option.is-enabled .mastreo-performance-state { background:#70bcb2; }
-  .mastreo-performance-option.is-enabled .mastreo-performance-state span { transform:translateX(13px); background:#fff; }
+  .mastreo-profile-panel { margin-top:12px; min-width:0; padding:13px 14px 12px; border:1px solid rgba(230,222,255,.14); border-radius:19px; background:linear-gradient(145deg,rgba(255,255,255,.065),rgba(255,255,255,.025)); box-shadow:inset 0 1px 0 rgba(255,255,255,.055); }
+  .mastreo-profile-head { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-bottom:10px; }
+  .mastreo-profile-heading { color:#f6f3ff; font:800 11px 'Plus Jakarta Sans',sans-serif; letter-spacing:-.01em; }
+  .mastreo-profile-subheading { margin-top:3px; color:rgba(237,231,255,.55); font:500 9px/1.45 'Inter',sans-serif; }
+  .mastreo-profile-chip { flex:none; padding:4px 7px; border:1px solid rgba(185,168,244,.2); border-radius:999px; color:#c8b8ff; background:rgba(153,126,232,.09); font:700 7px 'JetBrains Mono',monospace; letter-spacing:.1em; }
+  .mastreo-performance-selector { position:relative; isolation:isolate; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0; min-width:0; padding:4px; border:1px solid rgba(232,225,255,.13); border-radius:16px; background:rgba(8,7,20,.28); box-shadow:inset 0 2px 8px rgba(0,0,0,.16); }
+  .mastreo-performance-selector__thumb { position:absolute; z-index:0; top:4px; bottom:4px; left:4px; width:calc((100% - 8px)/3); overflow:hidden; border:1px solid rgba(207,194,255,.3); border-radius:12px; background:linear-gradient(135deg,rgba(157,133,235,.32),rgba(115,187,198,.2)); box-shadow:0 5px 18px rgba(9,6,30,.24),inset 0 1px 0 rgba(255,255,255,.14); transform:translate3d(0,0,0); transform-origin:center; will-change:transform,box-shadow; transition:transform .82s cubic-bezier(.16,1,.3,1),background .56s ease,box-shadow .72s cubic-bezier(.16,1,.3,1),filter .62s ease; pointer-events:none; }
+  .mastreo-performance-selector__thumb::before { content:""; position:absolute; inset:-45% -60%; background:linear-gradient(105deg,transparent 32%,rgba(255,255,255,.035) 42%,rgba(255,255,255,.46) 50%,rgba(255,255,255,.09) 58%,transparent 68%); transform:translateX(-85%) rotate(8deg); opacity:0; }
+  .mastreo-performance-selector__thumb::after { content:""; position:absolute; width:72px; height:72px; right:-24px; top:-38px; border-radius:50%; background:radial-gradient(circle,rgba(198,181,255,.38),rgba(115,187,198,.09) 38%,transparent 72%); filter:blur(4px); opacity:.72; transform:scale(.72); }
+  html.performance-switching .mastreo-performance-selector__thumb { animation:mastreoProfileAura .86s cubic-bezier(.16,1,.3,1) both; }
+  html.performance-switching .mastreo-performance-selector__thumb::before { animation:mastreoProfileShimmer .86s cubic-bezier(.16,1,.3,1) both; opacity:1; }
+  html.performance-switching .mastreo-performance-selector__thumb::after { animation:mastreoProfileOrb .86s cubic-bezier(.16,1,.3,1) both; }
+  @keyframes mastreoProfileShimmer { 0%{transform:translateX(-85%) rotate(8deg);opacity:0} 22%{opacity:1} 100%{transform:translateX(155%) rotate(8deg);opacity:0} }
+  @keyframes mastreoProfileAura { 0%{filter:brightness(1);box-shadow:0 5px 18px rgba(9,6,30,.24),inset 0 1px 0 rgba(255,255,255,.14)} 42%{filter:brightness(1.22);box-shadow:0 0 0 5px rgba(190,174,255,.10),0 12px 32px rgba(151,126,231,.34),inset 0 1px 0 rgba(255,255,255,.3)} 100%{filter:brightness(1);box-shadow:0 5px 18px rgba(9,6,30,.24),inset 0 1px 0 rgba(255,255,255,.14)} }
+  @keyframes mastreoProfileOrb { 0%{transform:scale(.72);opacity:.55} 48%{transform:scale(1.45);opacity:1} 100%{transform:scale(.86);opacity:.72} }
+  .mastreo-performance-selector__option { position:relative; z-index:1; display:flex; min-width:0; min-height:52px; flex-direction:column; align-items:center; justify-content:center; gap:3px; padding:6px 3px; border:0; border-radius:11px; background:transparent; color:rgba(237,231,255,.58); text-align:center; cursor:pointer; transition:color .32s ease,transform .42s cubic-bezier(.16,1,.3,1); }
+  .mastreo-performance-selector__option:hover { color:#fff; }
+  .mastreo-performance-selector__option:active { transform:scale(.96); }
+  .mastreo-performance-selector__option.is-active { color:#fff; }
+  .mastreo-performance-selector__option:focus-visible { outline:2px solid #c6b5ff; outline-offset:-1px; }
+  .mastreo-performance-selector__name { display:block; max-width:100%; font:800 10px/1.2 'Plus Jakarta Sans',sans-serif; letter-spacing:-.015em; }
+  .mastreo-performance-selector__detail { display:block; max-width:100%; overflow:hidden; color:inherit; font:600 7px/1.2 'JetBrains Mono',monospace; letter-spacing:.045em; text-overflow:ellipsis; white-space:nowrap; opacity:.78; }
+  .mastreo-profile-description { min-height:27px; margin:8px 2px 0; color:rgba(237,231,255,.56); font:500 9px/1.5 'Inter',sans-serif; }
+  .mastreo-profile-description strong { color:#c8b8ff; font-weight:700; }
+  html.performance-switching .mastreo-performance-selector__thumb { transition:transform .86s cubic-bezier(.16,1,.3,1),background .56s ease,box-shadow .72s cubic-bezier(.16,1,.3,1),filter .62s ease !important; }
+  html.ultra-performance .mastreo-performance-selector__thumb,
+  html.ultra-performance .mastreo-performance-selector__option { transition:none !important; }
+  html.performance-switching .mastreo-performance-selector__thumb { transition:transform .86s cubic-bezier(.16,1,.3,1),background .56s ease,box-shadow .72s cubic-bezier(.16,1,.3,1),filter .62s ease !important; }
+  html.performance-switching .mastreo-performance-selector__option { transition:transform .56s cubic-bezier(.16,1,.3,1),color .38s ease !important; }
   .mastreo-gateway-continue-wrap { margin-top:13px; }
   .mastreo-gateway-continue { width:100%; min-height:49px; display:flex; align-items:center; justify-content:center; gap:12px; padding:12px 18px; border:1px solid rgba(231,224,255,.13); border-radius:999px; background:rgba(255,255,255,.08); color:rgba(242,237,255,.43); font:800 12px 'Plus Jakarta Sans',sans-serif; cursor:not-allowed; transition:transform .34s cubic-bezier(.22,1,.36,1),background .34s ease,color .34s ease,box-shadow .34s ease,border-color .34s ease,opacity .34s ease; }
   .mastreo-gateway-continue.is-ready { cursor:pointer; color:#19152a; border-color:transparent; background:linear-gradient(105deg,#c0aaf4 0%,#a9cde0 52%,#91d3c8 100%); box-shadow:0 12px 28px rgba(126,111,198,.24),inset 0 1px 0 rgba(255,255,255,.65); }
@@ -2658,7 +2671,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
   .mastreo-gateway-continue-hint { display:block; margin-top:7px; color:rgba(237,231,255,.4); text-align:center; font:500 9px 'Inter',sans-serif; }
   .mastreo-skip { margin-top:12px !important; }
 
-  /* Performance Mode: remove expensive ambient effects while keeping the interface responsive. */
+  /* Balance profile: reduce expensive visuals but preserve useful interface transitions. */
   html.performance-mode .ambient-mesh,
   html.performance-mode .noise-bg,
   html.performance-mode .grid-bg,
@@ -2673,26 +2686,49 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
   html.performance-mode .mastreo-gateway-card,
   html.performance-mode .mastreo-discord-dialog,
   html.performance-mode .mastreo-live-pill { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
-  html.performance-mode .mastreo-gateway-card { animation:none !important; box-shadow:0 18px 42px rgba(0,0,0,.28) !important; }
+  html.performance-mode .mastreo-gateway-card,
   html.performance-mode .mastreo-gateway-art img,
   html.performance-mode .mastreo-hero-art img,
   html.performance-mode .mastreo-hero-side,
   html.performance-mode .mastreo-hero-stamp::after { animation:none !important; filter:none !important; }
   html.performance-mode .bento-card,
   html.performance-mode .mastreo-button,
-  html.performance-mode .mastreo-action { transition-duration:.16s !important; }
+  html.performance-mode .mastreo-action { transition-duration:.24s !important; }
   html.performance-mode .bento-card:hover { transform:none !important; box-shadow:var(--m-shadow) !important; }
   html.performance-mode * { scroll-behavior:auto !important; }
-  html.performance-mode .mastreo-gateway.gateway-exiting { transition:opacity .34s ease,transform .34s ease !important; }
-  html.performance-mode *,
-  html.performance-mode *::before,
-  html.performance-mode *::after {
+  html.performance-mode .mastreo-reveal { opacity:1 !important; transform:none !important; filter:none !important; }
+
+  /* Ultra Performance: all decorative motion and transitions are disabled. */
+  html.ultra-performance .ambient-mesh,
+  html.ultra-performance .noise-bg,
+  html.ultra-performance .grid-bg,
+  html.ultra-performance .portal-mote,
+  html.ultra-performance .portal-warp-grid,
+  html.ultra-performance .portal-radial-aura,
+  html.ultra-performance .portal-shockwave-ring,
+  html.ultra-performance .cursor-dot,
+  html.ultra-performance .cursor-outline,
+  html.ultra-performance .quick-theme-wave { display:none !important; }
+  html.ultra-performance .panel,
+  html.ultra-performance .mastreo-gateway-card,
+  html.ultra-performance .mastreo-discord-dialog,
+  html.ultra-performance .mastreo-live-pill { -webkit-backdrop-filter:none !important; backdrop-filter:none !important; }
+  html.ultra-performance *,
+  html.ultra-performance *::before,
+  html.ultra-performance *::after {
     animation:none !important;
-    transition-duration:.16s !important;
+    transition:none !important;
     scroll-behavior:auto !important;
+    caret-color:auto !important;
     will-change:auto !important;
   }
-  html.performance-mode .mastreo-gateway.gateway-exiting { transition:opacity .34s ease,transform .34s ease !important; }
+  html.ultra-performance .mastreo-reveal { opacity:1 !important; transform:none !important; filter:none !important; }
+  html.ultra-performance .bento-card:hover,
+  html.ultra-performance .mastreo-button:hover,
+  html.ultra-performance .mastreo-action:hover { transform:none !important; }
+  /* The profile selector is allowed to finish its own deliberate hand-off before Ultra takes effect. */
+  html.performance-switching .mastreo-performance-selector__thumb { transition:transform .86s cubic-bezier(.16,1,.3,1),background .56s ease,box-shadow .72s cubic-bezier(.16,1,.3,1),filter .62s ease !important; }
+  html.performance-switching .mastreo-performance-selector__option { transition:transform .56s cubic-bezier(.16,1,.3,1),color .38s ease !important; }
 
   @media (max-width:760px) {
     .mastreo-gateway-preferences { margin-top:15px; }
@@ -2701,27 +2737,40 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
     .mastreo-theme-option { min-height:62px !important; padding:9px 31px 9px 9px !important; gap:7px !important; }
     .mastreo-theme-option .theme-icon { width:30px !important; height:30px !important; flex-basis:30px; }
     .mastreo-theme-option small { font-size:8px !important; }
-    .mastreo-performance-option { padding:11px; gap:9px; }
-    .mastreo-performance-copy small { font-size:8.5px; }
+    .mastreo-profile-panel { padding:11px; }
+    .mastreo-performance-selector__option { min-height:48px; }
+    .mastreo-performance-selector__name { font-size:9px; }
+    .mastreo-performance-selector__detail { font-size:6.5px; }
     .mastreo-gateway-continue { min-height:46px; }
   }
   @media (max-width:380px) {
     .mastreo-theme-picker { grid-template-columns:minmax(0,1fr) !important; }
     .mastreo-theme-option { min-height:56px !important; }
-    .mastreo-performance-option { align-items:flex-start; }
-    .mastreo-performance-state { margin-top:2px; }
-    .mastreo-recommended-label { font-size:6px; }
+    .mastreo-profile-head { align-items:flex-start; }
+    .mastreo-profile-chip { font-size:6px; }
+    .mastreo-performance-selector__option { min-height:46px; padding-inline:1px; }
+    .mastreo-performance-selector__name { font-size:8px; }
+    .mastreo-performance-selector__detail { font-size:6px; letter-spacing:0; }
   }
   @media (prefers-reduced-motion:reduce) {
     .mastreo-gateway,
     .mastreo-theme-option,
     .mastreo-gateway-continue,
-    .mastreo-performance-option,
-    .mastreo-performance-input,
-    .mastreo-performance-state,
-    .mastreo-performance-state span { transition-duration:.01ms !important; }
+    .mastreo-performance-selector__thumb,
+    .mastreo-performance-selector__option { transition-duration:.01ms !important; }
   }
 </style>
+<script>
+  (() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('mastreo_preferences_v1') || '{}');
+      const legacy = localStorage.getItem('mastreo_performance_level') || (localStorage.getItem('mastreo_performance') === 'true' ? 'balance' : 'off');
+      const profile = ['off', 'balance', 'ultra'].includes(saved.performanceLevel) ? saved.performanceLevel : (['off', 'balance', 'ultra'].includes(legacy) ? legacy : 'off');
+      if (profile === 'balance') document.documentElement.classList.add('performance-mode');
+      if (profile === 'ultra') document.documentElement.classList.add('ultra-performance');
+    } catch (e) {}
+  })();
+</script>
 
 </head>
 <body x-data="appData()" x-init="initApp()"
@@ -2733,7 +2782,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
       @keydown.escape.window="closeAllModals()"
       @keydown.slash.window="focusSearch($event)"
       class="antialiased selection:bg-brand-500 selection:text-white text-slate-900 dark:text-slate-100 min-h-screen min-h-[100dvh]"
-      :class="{ 'has-custom-cursor': customCursor && hasFinePointer && !performanceMode, 'reduce-motion': !animationsEnabled, 'performance-mode': performanceMode, 'overflow-hidden': anyModalOpen || portalTransitionActive || showGateway }">
+      :class="{ 'has-custom-cursor': customCursor && hasFinePointer && !performanceMode, 'reduce-motion': !animationsEnabled, 'performance-mode': performanceLevel === 'balance', 'ultra-performance': ultraPerformance, 'overflow-hidden': anyModalOpen || portalTransitionActive || showGateway }">
 
     <!-- CUSTOM MAGNETIC CURSOR (DESKTOP POINTER ONLY) -->
     <div id="mastreo-cursor-dot" class="cursor-dot"></div>
@@ -2907,7 +2956,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
               <div class="mastreo-gateway-section-heading">
                 <div>
                   <p class="mastreo-gateway-choice-title">Pilih tampilan</p>
-                  <p class="mastreo-gateway-choice-subtitle">Kamu dapat mengubahnya kembali melalui Pengaturan.</p>
+                  <p class="mastreo-gateway-choice-subtitle">Pilihan tersimpan otomatis dan tetap dapat diubah sebelum masuk.</p>
                 </div>
                 <span class="mastreo-gateway-step">01 / 02</span>
               </div>
@@ -2931,30 +2980,38 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                 </button>
               </div>
 
-              <label class="mastreo-performance-option" :class="performanceMode ? 'is-enabled' : ''">
-                <input class="mastreo-performance-input" type="checkbox" name="performance-mode"
-                       :checked="performanceMode"
-                       @change="setPerformanceMode($event.target.checked)"
-                       aria-describedby="mastreo-performance-description">
-                <span class="mastreo-performance-copy">
-                  <span class="mastreo-performance-heading">
-                    <strong>Performance Mode</strong>
-                    <span class="mastreo-recommended-label">DISARANKAN UNTUK HP LOW-END</span>
-                  </span>
-                  <small id="mastreo-performance-description">Mengurangi efek berat, blur, partikel, dan animasi latar agar lebih ringan untuk HP atau perangkat berspesifikasi rendah.</small>
-                </span>
-                <span class="mastreo-performance-state" aria-hidden="true"><span></span></span>
-              </label>
+              <section class="mastreo-profile-panel" aria-labelledby="mastreo-gateway-profile-title">
+                <div class="mastreo-profile-head">
+                  <div>
+                    <div class="mastreo-profile-heading" id="mastreo-gateway-profile-title">Profil performa</div>
+                    <div class="mastreo-profile-subheading">Atur keseimbangan visual dan penggunaan sumber daya.</div>
+                  </div>
+                  <span class="mastreo-profile-chip">3 PROFILES</span>
+                </div>
+                <div class="mastreo-performance-selector" role="radiogroup" aria-label="Pilih profil performa">
+                  <span class="mastreo-performance-selector__thumb" aria-hidden="true" :style="getPerformanceIndicatorStyle()"></span>
+                  <button type="button" role="radio" class="mastreo-performance-selector__option" :class="performanceLevel === 'off' ? 'is-active' : ''" :aria-checked="performanceLevel === 'off'" @click="setPerformanceMode('off')">
+                    <span class="mastreo-performance-selector__name">Off</span><small class="mastreo-performance-selector__detail">Visual penuh</small>
+                  </button>
+                  <button type="button" role="radio" class="mastreo-performance-selector__option" :class="performanceLevel === 'balance' ? 'is-active' : ''" :aria-checked="performanceLevel === 'balance'" @click="setPerformanceMode('balance')">
+                    <span class="mastreo-performance-selector__name">Balance</span><small class="mastreo-performance-selector__detail">Recommended</small>
+                  </button>
+                  <button type="button" role="radio" aria-label="Ultra Performance" title="Ultra Performance — semua efek nonaktif" class="mastreo-performance-selector__option" :class="performanceLevel === 'ultra' ? 'is-active' : ''" :aria-checked="performanceLevel === 'ultra'" @click="setPerformanceMode('ultra')">
+                    <span class="mastreo-performance-selector__name">Ultra Performance</span><small class="mastreo-performance-selector__detail">Semua efek mati</small>
+                  </button>
+                </div>
+                <p class="mastreo-profile-description" id="mastreo-performance-description" x-text="getPerformanceDescription()"></p>
+              </section>
 
               <div class="mastreo-gateway-continue-wrap">
                 <button type="button" class="mastreo-gateway-continue"
-                        :disabled="!selectedThemeChoice || isEnteringPortal"
-                        :class="selectedThemeChoice && !isEnteringPortal ? 'is-ready' : ''"
+                        :disabled="!selectedThemeChoice || isEnteringPortal || performanceSwitching"
+                        :class="selectedThemeChoice && !isEnteringPortal && !performanceSwitching ? 'is-ready' : ''"
                         @click="continueFromGateway($event)">
                   <span>Lanjutkan</span>
                   <span class="mastreo-continue-arrow" aria-hidden="true">→</span>
                 </button>
-                <span class="mastreo-gateway-continue-hint">Pilih salah satu tema untuk melanjutkan.</span>
+                <span class="mastreo-gateway-continue-hint" x-text="performanceSwitching ? 'Menerapkan profil performa…' : 'Preferensi tersimpan otomatis dan dapat diubah kapan saja.'">Preferensi terakhir tersimpan dan dapat diubah sebelum masuk.</span>
               </div>
             </div>
             <button class="mastreo-skip" x-show="!bootCompleted" @click="skipBootSequence()">LEWATI INTRO →</button>
@@ -3274,12 +3331,12 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                 </div>
 
                 <!-- Toggle Animasi -->
-                <div @click="toggleAnimations()" class="ios-press interactive-btn flex items-center justify-between p-4 rounded-2xl bg-white/65 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-cyan-500/40">
+                <div @click="ultraPerformance ? showToast('Efek gerak dinonaktifkan oleh Ultra Performance') : toggleAnimations()" class="ios-press interactive-btn flex items-center justify-between p-4 rounded-2xl bg-white/65 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-cyan-500/40" :class="ultraPerformance ? 'opacity-60' : ''">
                     <div class="flex items-center gap-3.5">
                         <div class="w-11 h-11 rounded-xl bg-cyan-500/10 text-cyan-500 flex items-center justify-center text-xl">✨</div>
                         <div>
                             <div class="font-display font-bold text-slate-900 dark:text-white text-base">Efek Gerak Latar</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400" x-text="animationsEnabled ? 'Animasi penuh aktif' : 'Mode hemat daya (Statis)'"></div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400" x-text="ultraPerformance ? 'Dikunci nonaktif oleh Ultra Performance' : (animationsEnabled ? 'Animasi antarmuka aktif' : 'Efek gerak latar nonaktif')"></div>
                         </div>
                     </div>
                     <div class="w-14 h-8 rounded-full p-1 transition-colors duration-400 flex items-center shrink-0" :class="animationsEnabled ? 'bg-cyan-500' : 'bg-slate-300 dark:bg-slate-700'">
@@ -3287,22 +3344,23 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     </div>
                 </div>
 
-                <!-- Performance profile -->
-                <div @click="setPerformanceMode(!performanceMode)" role="button" tabindex="0"
-                     @keydown.enter.prevent="setPerformanceMode(!performanceMode)"
-                     @keydown.space.prevent="setPerformanceMode(!performanceMode)"
-                     class="ios-press interactive-btn flex items-center justify-between p-4 rounded-2xl bg-white/65 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-emerald-500/40">
-                    <div class="flex items-center gap-3.5 min-w-0">
+                <!-- Three-level performance profile -->
+                <section class="p-4 rounded-2xl bg-white/65 dark:bg-white/5 border border-slate-200 dark:border-white/10">
+                    <div class="flex items-center gap-3.5 mb-3">
                         <div class="w-11 h-11 rounded-xl bg-emerald-500/10 text-emerald-500 flex items-center justify-center text-xl shrink-0">⚡</div>
                         <div class="min-w-0">
-                            <div class="font-display font-bold text-slate-900 dark:text-white text-base">Performance Mode</div>
-                            <div class="text-xs text-slate-500 dark:text-slate-400" x-text="performanceMode ? 'Efek berat dikurangi · Profil ringan aktif' : 'Aktifkan untuk perangkat berspesifikasi rendah'"></div>
+                            <div class="font-display font-bold text-slate-900 dark:text-white text-base">Profil Performa</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400">Pilih tingkat efek visual untuk perangkat ini.</div>
                         </div>
                     </div>
-                    <div class="w-14 h-8 rounded-full p-1 transition-colors duration-300 flex items-center shrink-0" :class="performanceMode ? 'bg-emerald-500' : 'bg-slate-300 dark:bg-slate-700'">
-                        <div class="w-6 h-6 rounded-full bg-white shadow-md transform transition-transform duration-300" :class="performanceMode ? 'translate-x-6' : 'translate-x-0'"></div>
+                    <div class="mastreo-performance-selector" role="radiogroup" aria-label="Pilih profil performa di pengaturan">
+                        <span class="mastreo-performance-selector__thumb" aria-hidden="true" :style="getPerformanceIndicatorStyle()"></span>
+                        <button type="button" role="radio" class="mastreo-performance-selector__option" :class="performanceLevel === 'off' ? 'is-active' : ''" :aria-checked="performanceLevel === 'off'" @click="setPerformanceMode('off')"><span class="mastreo-performance-selector__name">Off</span><small class="mastreo-performance-selector__detail">Visual penuh</small></button>
+                        <button type="button" role="radio" class="mastreo-performance-selector__option" :class="performanceLevel === 'balance' ? 'is-active' : ''" :aria-checked="performanceLevel === 'balance'" @click="setPerformanceMode('balance')"><span class="mastreo-performance-selector__name">Balance</span><small class="mastreo-performance-selector__detail">Recommended</small></button>
+                        <button type="button" role="radio" aria-label="Ultra Performance" title="Ultra Performance — semua efek nonaktif" class="mastreo-performance-selector__option" :class="performanceLevel === 'ultra' ? 'is-active' : ''" :aria-checked="performanceLevel === 'ultra'" @click="setPerformanceMode('ultra')"><span class="mastreo-performance-selector__name">Ultra Performance</span><small class="mastreo-performance-selector__detail">Semua efek mati</small></button>
                     </div>
-                </div>
+                    <p class="mastreo-profile-description text-slate-500 dark:text-slate-400" x-text="getPerformanceDescription()"></p>
+                </section>
 
                 <!-- Toggle Kursor (Desktop Pointer) -->
                 <div @click="toggleCursor()" class="ios-press interactive-btn flex items-center justify-between p-4 rounded-2xl bg-white/65 dark:bg-white/5 border border-slate-200 dark:border-white/10 hover:border-emerald-500/40">
@@ -3365,7 +3423,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
           <div class="mastreo-countdown-wrap">
             <div class="mastreo-countdown" :style="`--count-progress:${countdownProgress}%`" aria-hidden="true">
               <div style="position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px">
-                <span class="mastreo-countdown-number" x-effect="countdown; if ($el.animate && animationsEnabled && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) $el.animate([{transform:'translateY(7px) scale(.88)',opacity:.35,filter:'blur(3px)'},{transform:'translateY(0) scale(1)',opacity:1,filter:'blur(0)'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'})" x-text="countdown">5</span>
+                <span class="mastreo-countdown-number" x-effect="countdown; if ($el.animate && animationsEnabled && !ultraPerformance && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) $el.animate([{transform:'translateY(7px) scale(.88)',opacity:.35,filter:'blur(3px)'},{transform:'translateY(0) scale(1)',opacity:1,filter:'blur(0)'}],{duration:420,easing:'cubic-bezier(.16,1,.3,1)'})" x-text="countdown">5</span>
                 <span class="mastreo-countdown-label">DETIK</span>
               </div>
             </div>
@@ -3389,6 +3447,58 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
     </div>
 
     <script>
+        // Persistent preferences: one versioned record plus legacy mirrors for safe migration.
+        const MASTREO_PREFS_KEY = 'mastreo_preferences_v1';
+        const MASTREO_PREFS = (() => {
+            const read = (key) => { try { return localStorage.getItem(key); } catch (e) { return null; } };
+            let saved = {};
+            try { saved = JSON.parse(read(MASTREO_PREFS_KEY) || '{}') || {}; } catch (e) { saved = {}; }
+            const boolValue = (value, fallback) => {
+                if (value === true || value === 'true') return true;
+                if (value === false || value === 'false') return false;
+                return fallback;
+            };
+            const legacyPerformance = read('mastreo_performance_level') || (read('mastreo_performance') === 'true' ? 'balance' : 'off');
+            const themeCandidate = saved.theme ?? read('mastreo_theme');
+            const performanceCandidate = saved.performanceLevel ?? legacyPerformance;
+            let pins = saved.pinnedRuleIds;
+            if (!Array.isArray(pins)) { try { pins = JSON.parse(read('mastreo_pinned_rules') || '[]'); } catch (e) { pins = []; } }
+            return {
+                theme: ['dark', 'light'].includes(themeCandidate) ? themeCandidate : 'dark',
+                performanceLevel: ['off', 'balance', 'ultra'].includes(performanceCandidate) ? performanceCandidate : 'off',
+                sfxEnabled: boolValue(saved.sfxEnabled ?? read('mastreo_sfx'), true),
+                animationsEnabled: boolValue(saved.animationsEnabled ?? read('mastreo_animations'), true),
+                customCursor: boolValue(saved.customCursor ?? read('mastreo_cursor'), true),
+                pinnedRuleIds: Array.isArray(pins) ? pins.filter(v => typeof v === 'string') : []
+            };
+        })();
+
+        function saveMastreoPreferences(partial = {}) {
+            Object.assign(MASTREO_PREFS, partial);
+            const snapshot = {
+                version: 1,
+                theme: ['dark', 'light'].includes(MASTREO_PREFS.theme) ? MASTREO_PREFS.theme : 'dark',
+                performanceLevel: ['off', 'balance', 'ultra'].includes(MASTREO_PREFS.performanceLevel) ? MASTREO_PREFS.performanceLevel : 'off',
+                sfxEnabled: !!MASTREO_PREFS.sfxEnabled,
+                animationsEnabled: !!MASTREO_PREFS.animationsEnabled,
+                customCursor: !!MASTREO_PREFS.customCursor,
+                pinnedRuleIds: Array.isArray(MASTREO_PREFS.pinnedRuleIds) ? MASTREO_PREFS.pinnedRuleIds : []
+            };
+            Object.assign(MASTREO_PREFS, snapshot);
+            try { localStorage.setItem(MASTREO_PREFS_KEY, JSON.stringify(snapshot)); } catch (e) {}
+            // Keep the earlier keys in sync so older copies can still read user preferences.
+            try {
+                localStorage.setItem('mastreo_theme', snapshot.theme);
+                localStorage.setItem('mastreo_performance_level', snapshot.performanceLevel);
+                localStorage.setItem('mastreo_performance', snapshot.performanceLevel !== 'off' ? 'true' : 'false');
+                localStorage.setItem('mastreo_sfx', String(snapshot.sfxEnabled));
+                localStorage.setItem('mastreo_animations', String(snapshot.animationsEnabled));
+                localStorage.setItem('mastreo_cursor', String(snapshot.customCursor));
+                localStorage.setItem('mastreo_pinned_rules', JSON.stringify(snapshot.pinnedRuleIds));
+            } catch (e) {}
+            return snapshot;
+        }
+
         function appData() {
             return {
                 // Startup Boot Gateway & Mastreo-OS Glass Console State
@@ -3405,7 +3515,8 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                 timers: [],
 
                 // Spatial Portal Warp & Theme Handshake State
-                selectedThemeChoice: null,
+                // Previously saved choices are preselected in the gateway, but remain editable on every visit.
+                selectedThemeChoice: MASTREO_PREFS.theme,
                 portalTransitionActive: false,
                 portalPhase: 0,
                 portalOriginX: '50%',
@@ -3434,11 +3545,15 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                 quickSearchModal: false,
                 islandExpanded: false,
                 wibClock: '',
-                isDark: localStorage.getItem('mastreo_theme') ? localStorage.getItem('mastreo_theme') === 'dark' : true,
-                performanceMode: localStorage.getItem('mastreo_performance') === 'true',
-                sfxEnabled: localStorage.getItem('mastreo_sfx') !== 'false',
-                animationsEnabled: localStorage.getItem('mastreo_animations') !== 'false',
-                customCursor: localStorage.getItem('mastreo_cursor') !== 'false',
+                isDark: MASTREO_PREFS.theme === 'dark',
+                performanceLevel: MASTREO_PREFS.performanceLevel,
+                performanceMode: MASTREO_PREFS.performanceLevel !== 'off',
+                ultraPerformance: MASTREO_PREFS.performanceLevel === 'ultra',
+                performanceSwitchTimer: null,
+                performanceSwitching: false,
+                sfxEnabled: MASTREO_PREFS.sfxEnabled,
+                animationsEnabled: MASTREO_PREFS.animationsEnabled,
+                customCursor: MASTREO_PREFS.customCursor,
                 hasFinePointer: window.matchMedia ? window.matchMedia('(hover: hover) and (pointer: fine)').matches : false,
                 cursorController: null,
 
@@ -3448,7 +3563,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                 isDraggingSheet: false,
 
                 // Bookmarked / Pinned Rules
-                pinnedRuleIds: JSON.parse(localStorage.getItem('mastreo_pinned_rules') || '[]'),
+                pinnedRuleIds: [...MASTREO_PREFS.pinnedRuleIds],
                 onlyPinned: false,
 
                 // Navigation & Two-Phase iOS Spatial Transitions
@@ -3542,7 +3657,11 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                 },
 
                 initApp() {
+                    this.performanceMode = this.performanceLevel !== 'off';
+                    this.ultraPerformance = this.performanceLevel === 'ultra';
+                    this.applyPerformanceClasses();
                     this.applyThemeClass();
+                    this.persistPreferences();
                     const validTabs = ['pendahuluan', 'rules', 'recruitment', 'session'];
                     const initialHash = window.location.hash.replace('#', '').toLowerCase();
                     if (initialHash && validTabs.includes(initialHash)) {
@@ -3602,7 +3721,9 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     this.showGateway = true;
                     this.gatewayExiting = false;
                     this.isEnteringPortal = false;
-                    this.selectedThemeChoice = localStorage.getItem('mastreo_theme') || null;
+                    this.selectedThemeChoice = this.isDark ? 'dark' : 'light';
+                    // The stored performance profile remains selected, but can be changed here before continuing.
+                    this.persistPreferences();
                     this.portalTransitionActive = false;
                     this.portalPhase = 0;
                     this.portalProgress = 0;
@@ -3726,31 +3847,82 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     this.settingsModal = false;
                     this.sheetDragY = 0;
                     this.mainUiReady = false;
+                    this.selectedThemeChoice = this.isDark ? 'dark' : 'light';
+                    if (this.performanceSwitchTimer) this.commitPerformanceMode();
+                    this.persistPreferences();
                     const tReplay = setTimeout(() => {
                         this.startBootSequence();
                     }, 340);
                     this.timers.push(tReplay);
                 },
 
-                // Gateway preferences: choose first, continue second.
+                // Keep every user-facing setting in one versioned localStorage record.
+                persistPreferences(overrides = {}) {
+                    return saveMastreoPreferences({
+                        theme: (this.showGateway && this.selectedThemeChoice) ? this.selectedThemeChoice : (this.isDark ? 'dark' : 'light'),
+                        performanceLevel: this.performanceLevel,
+                        sfxEnabled: this.sfxEnabled,
+                        animationsEnabled: this.animationsEnabled,
+                        customCursor: this.customCursor,
+                        pinnedRuleIds: this.pinnedRuleIds,
+                        ...overrides
+                    });
+                },
+
+                // Gateway preferences: last choices are preselected and can be changed on every visit.
                 selectGatewayTheme(theme) {
                     if (this.isEnteringPortal || !['dark', 'light'].includes(theme)) return;
                     this.selectedThemeChoice = theme;
+                    this.persistPreferences({ theme });
                     this.playSfx('select');
                 },
-                setPerformanceMode(enabled) {
-                    const next = Boolean(enabled);
-                    if (this.performanceMode === next) return;
-                    this.performanceMode = next;
-                    try { localStorage.setItem('mastreo_performance', next ? 'true' : 'false'); } catch (e) {}
-                    document.documentElement.classList.toggle('performance-mode', next);
-                    if (document.body) document.body.classList.toggle('performance-mode', next);
-                    if (next && this.cursorController) this.cursorController.hide();
-                    if (!next && this.customCursor && this.hasFinePointer && !this.cursorController) this.initCustomCursor();
-                    this.playSfx('toggle');
+                setPerformanceMode(mode) {
+                    const next = typeof mode === 'boolean' ? (mode ? 'balance' : 'off') : mode;
+                    if (!['off', 'balance', 'ultra'].includes(next) || (this.performanceLevel === next && !this.performanceSwitching)) return;
+
+                    this.performanceLevel = next;
+                    this.performanceSwitching = true;
+                    document.documentElement.classList.add('performance-switching');
+                    if (this.performanceSwitchTimer) clearTimeout(this.performanceSwitchTimer);
+                    this.persistPreferences({ performanceLevel: next });
+
+                    // Let the luminous selector complete its spring glide before the selected profile is applied.
+                    this.performanceSwitchTimer = setTimeout(() => this.commitPerformanceMode(), 860);
+                    this.playSfx('select');
+                },
+                commitPerformanceMode() {
+                    if (this.performanceSwitchTimer) clearTimeout(this.performanceSwitchTimer);
+                    this.performanceSwitchTimer = null;
+                    this.performanceMode = this.performanceLevel !== 'off';
+                    this.ultraPerformance = this.performanceLevel === 'ultra';
+                    this.applyPerformanceClasses();
+                    this.performanceSwitching = false;
+                    document.documentElement.classList.remove('performance-switching');
+
+                    if (this.performanceMode && this.cursorController) this.cursorController.hide();
+                    if (!this.performanceMode && this.customCursor && this.hasFinePointer && !this.cursorController) this.initCustomCursor();
+                },
+                applyPerformanceClasses() {
+                    const root = document.documentElement;
+                    root.classList.toggle('performance-mode', this.performanceLevel === 'balance');
+                    root.classList.toggle('ultra-performance', this.performanceLevel === 'ultra');
+                    if (document.body) {
+                        document.body.classList.toggle('performance-mode', this.performanceLevel === 'balance');
+                        document.body.classList.toggle('ultra-performance', this.performanceLevel === 'ultra');
+                    }
+                },
+                getPerformanceIndicatorStyle() {
+                    const index = Math.max(0, ['off', 'balance', 'ultra'].indexOf(this.performanceLevel));
+                    return `transform:translate3d(${index * 100}%,0,0);`;
+                },
+                getPerformanceDescription() {
+                    if (this.performanceLevel === 'ultra') return 'Ultra Performance mematikan seluruh animasi, transisi, efek pointer, dan dekorasi bergerak. Konten serta fungsi tetap tersedia.';
+                    if (this.performanceLevel === 'balance') return 'Balance mengurangi blur, partikel, latar bergerak, dan efek pointer, sambil mempertahankan transisi antarmuka yang penting.';
+                    return 'Off menjalankan pengalaman visual penuh, termasuk ambient motion, transisi, dan efek interaksi.';
                 },
                 continueFromGateway(event) {
                     if (!this.selectedThemeChoice || this.isEnteringPortal) return;
+                    if (this.performanceSwitchTimer) this.commitPerformanceMode();
                     this.playSfx('confirm');
                     this.selectThemeAndEnter(this.selectedThemeChoice, event);
                 },
@@ -3771,7 +3943,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                         this.portalOriginY = '58%';
                     }
 
-                    if (!this.animationsEnabled || this.performanceMode) {
+                    if (!this.animationsEnabled || this.ultraPerformance) {
                         this.selectedThemeChoice = theme;
                         this.isDark = (theme === 'dark');
                         this.applyThemeClass();
@@ -3786,7 +3958,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                             this.isEnteringPortal = false;
                             window.scrollTo({ top: 0, behavior: 'auto' });
                             this.handleScroll();
-                        }, this.performanceMode ? 340 : 220);
+                        }, this.ultraPerformance ? 0 : 220);
                         setTimeout(() => { this.welcomeGreetingActive = false; }, 2600);
                         return;
                     }
@@ -3859,6 +4031,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     this.portalProgress = 100;
                     this.isDark = (theme === 'dark');
                     this.applyThemeClass();
+                    this.persistPreferences({ theme });
                     this.showGateway = false;
                     window.scrollTo({ top: 0, behavior: 'auto' });
                     this.handleScroll();
@@ -4329,7 +4502,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     this.applyThemeClass();
                     this.playSfx('theme');
 
-                    if (this.animationsEnabled && !this.performanceMode) {
+                    if (this.animationsEnabled && !this.ultraPerformance) {
                         this.quickThemeWaveActive = false;
                         requestAnimationFrame(() => {
                             this.quickThemeWaveActive = true;
@@ -4339,20 +4512,19 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                 },
                 applyThemeClass() {
                     document.documentElement.classList.toggle('dark', this.isDark);
-                    document.documentElement.classList.toggle('performance-mode', this.performanceMode);
-                    if (document.body) document.body.classList.toggle('performance-mode', this.performanceMode);
+                    this.applyPerformanceClasses();
                     const metaTheme = document.querySelector('meta[name="theme-color"]');
                     if (metaTheme) metaTheme.setAttribute('content', this.isDark ? '#090a14' : '#f7f6fb');
-                    try { localStorage.setItem('mastreo_theme', this.isDark ? 'dark' : 'light'); } catch (e) {}
+                    this.persistPreferences();
                 },
                 toggleSfx() {
                     this.sfxEnabled = !this.sfxEnabled;
-                    localStorage.setItem('mastreo_sfx', this.sfxEnabled);
+                    this.persistPreferences();
                     if (this.sfxEnabled) this.playSfx('toggle');
                 },
                 toggleAnimations() {
                     this.animationsEnabled = !this.animationsEnabled;
-                    localStorage.setItem('mastreo_animations', this.animationsEnabled);
+                    this.persistPreferences();
                     this.playSfx('toggle');
                 },
                 toggleCursor() {
@@ -4361,7 +4533,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                         return;
                     }
                     this.customCursor = !this.customCursor;
-                    localStorage.setItem('mastreo_cursor', this.customCursor);
+                    this.persistPreferences();
                     if (!this.customCursor && this.cursorController) {
                         this.cursorController.hide();
                     }
@@ -4389,7 +4561,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                         this.pinnedRuleIds.push(id);
                         this.showToast('Pasal disimpan');
                     }
-                    localStorage.setItem('mastreo_pinned_rules', JSON.stringify(this.pinnedRuleIds));
+                    this.persistPreferences();
                     this.playSfx('bookmark');
                 },
 
@@ -5099,7 +5271,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
 /* The Mastreo — small, progressive motion enhancements. */
 (() => {
   const finePointer = window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-  const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const reducedMotion = (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) || document.documentElement.classList.contains('ultra-performance');
 
   // Progressive reveal is applied only when IntersectionObserver is available.
   if ('IntersectionObserver' in window && !reducedMotion) {
