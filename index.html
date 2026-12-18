@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <meta name="theme-color" content="#050814">
-    <title>The Mastreo — Debugged Edition</title>
+    <title>The Mastreo</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -3460,7 +3460,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                         const timerId = setTimeout(() => {
                             if (this.bootCompleted) return;
                             this.bootLogs.push({ id: 'boot-' + index + '-' + Date.now(), ...entry });
-                            this.playSfx('tick');
+                            this.playSfx('bootTick');
                             this.$nextTick(() => {
                                 const scroller = document.getElementById('boot-console-scroll');
                                 if (scroller) {
@@ -3483,7 +3483,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     if (this.bootRafId) cancelAnimationFrame(this.bootRafId);
                     this.bootProgress = 100;
                     this.bootCompleted = true;
-                    this.playSfx('glide');
+                    this.playSfx('success');
 
                     // Step A: Smoothly collapse console body first
                     const tCollapse = setTimeout(() => {
@@ -3514,7 +3514,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                 },
 
                 replayBootSequence() {
-                    this.playSfx('glide');
+                    this.playSfx('open');
                     this.settingsModal = false;
                     this.sheetDragY = 0;
                     this.mainUiReady = false;
@@ -3713,11 +3713,11 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     }, 165);
                 },
                 toggleOnlyPinned() {
-                    this.playSfx('pop');
                     clearTimeout(this.filterRevealTimer);
                     this.isFiltering = true;
                     this.filterRevealTimer = setTimeout(() => {
                         this.onlyPinned = !this.onlyPinned;
+                        this.playSfx('toggle');
                         this.openAccordion = null;
                         this.$nextTick(() => {
                             this.isFiltering = false;
@@ -4046,18 +4046,18 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
 
                 // Modals & Quick Search
                 openSettings() {
-                    this.playSfx('tap');
+                    this.playSfx('open');
                     this.sheetDragY = 0;
                     this.settingsModal = true;
                 },
                 closeSettings() {
-                    this.playSfx('tap');
+                    this.playSfx('close');
                     this.settingsModal = false;
                     this.sheetDragY = 0;
                 },
                 openQuickSearch() {
                     if (this.showGateway || this.portalTransitionActive) return;
-                    this.playSfx('pop');
+                    this.playSfx('open');
                     this.quickSearchInput = '';
                     this.debouncedQuickSearch = '';
                     this.quickSelectedIndex = 0;
@@ -4067,7 +4067,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     });
                 },
                 closeQuickSearch() {
-                    this.playSfx('tap');
+                    this.playSfx('close');
                     this.quickSearchModal = false;
                 },
                 closeAllModals() {
@@ -4093,7 +4093,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     }
                     this.isDark = !this.isDark;
                     this.applyThemeClass();
-                    this.playSfx('tap');
+                    this.playSfx('theme');
 
                     if (this.animationsEnabled) {
                         this.quickThemeWaveActive = false;
@@ -4112,12 +4112,12 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                 toggleSfx() {
                     this.sfxEnabled = !this.sfxEnabled;
                     localStorage.setItem('mastreo_sfx', this.sfxEnabled);
-                    if (this.sfxEnabled) this.playSfx('tap');
+                    if (this.sfxEnabled) this.playSfx('toggle');
                 },
                 toggleAnimations() {
                     this.animationsEnabled = !this.animationsEnabled;
                     localStorage.setItem('mastreo_animations', this.animationsEnabled);
-                    this.playSfx('tap');
+                    this.playSfx('toggle');
                 },
                 toggleCursor() {
                     if (!this.hasFinePointer) {
@@ -4129,7 +4129,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     if (!this.customCursor && this.cursorController) {
                         this.cursorController.hide();
                     }
-                    this.playSfx('tap');
+                    this.playSfx('toggle');
                 },
                 focusSearch(e) {
                     const tag = document.activeElement?.tagName;
@@ -4154,87 +4154,195 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                         this.showToast('Pasal disimpan');
                     }
                     localStorage.setItem('mastreo_pinned_rules', JSON.stringify(this.pinnedRuleIds));
-                    this.playSfx('pop');
+                    this.playSfx('bookmark');
                 },
 
-                // Soft iOS-Inspired Tactile Web Audio Synthesizer
+                // Layered, soft-synth sound design. Every action has its own sonic identity.
                 playSfx(type) {
                     if (!this.sfxEnabled) return;
                     try {
-                        if (!this.audioCtx) {
-                            const AudioCtx = window.AudioContext || window.webkitAudioContext;
-                            if (!AudioCtx) return;
-                            this.audioCtx = new AudioCtx();
-                        }
-                        if (this.audioCtx.state === 'suspended') {
-                            this.audioCtx.resume().catch(() => {});
-                        }
-                        if (this.audioCtx.state !== 'running') return;
-
+                        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                        if (!AudioCtx) return;
+                        if (!this.audioCtx) this.audioCtx = new AudioCtx();
                         const ctx = this.audioCtx;
-                        const now = ctx.currentTime;
-
-                        if (type === 'portal') {
-                            const notes = [440, 554.37, 659.25, 880];
-                            notes.forEach((freq, i) => {
-                                const osc = ctx.createOscillator();
-                                const gain = ctx.createGain();
-                                osc.type = 'sine';
-                                osc.connect(gain);
-                                gain.connect(ctx.destination);
-                                const start = now + i * 0.06;
-                                osc.frequency.setValueAtTime(freq, start);
-                                osc.frequency.exponentialRampToValueAtTime(freq * 1.1, start + 0.56);
-                                gain.gain.setValueAtTime(0.0001, start);
-                                gain.gain.linearRampToValueAtTime(0.02, start + 0.08);
-                                gain.gain.exponentialRampToValueAtTime(0.0001, start + 0.72);
-                                osc.start(start);
-                                osc.stop(start + 0.72);
-                            });
+                        if (ctx.state === 'suspended') {
+                            ctx.resume().then(() => this.playSfx(type)).catch(() => {});
                             return;
                         }
+                        if (ctx.state !== 'running') return;
 
-                        const osc = ctx.createOscillator();
-                        const gain = ctx.createGain();
-                        osc.connect(gain);
-                        gain.connect(ctx.destination);
+                        // Keep fast repeated input sounds from becoming noisy.
+                        const now = ctx.currentTime;
+                        this.sfxLastPlayed ||= Object.create(null);
+                        const minGap = ({ tick: 0.075, bootTick: 0.12, countdown: 0.55, tap: 0.025 }[type] ?? 0.045);
+                        const previous = this.sfxLastPlayed[type] ?? -Infinity;
+                        if (now - previous < minGap) return;
+                        this.sfxLastPlayed[type] = now;
 
-                        if (type === 'tap') {
-                            osc.type = 'sine';
-                            osc.frequency.setValueAtTime(620, now);
-                            osc.frequency.exponentialRampToValueAtTime(920, now + 0.035);
-                            gain.gain.setValueAtTime(0.026, now);
-                            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.055);
-                            osc.start(now); osc.stop(now + 0.055);
-                        } else if (type === 'tick') {
-                            osc.type = 'sine';
-                            osc.frequency.setValueAtTime(880, now);
-                            gain.gain.setValueAtTime(0.014, now);
-                            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.03);
-                            osc.start(now); osc.stop(now + 0.03);
-                        } else if (type === 'pop') {
-                            osc.type = 'sine';
-                            osc.frequency.setValueAtTime(420, now);
-                            osc.frequency.exponentialRampToValueAtTime(780, now + 0.08);
-                            gain.gain.setValueAtTime(0.03, now);
-                            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.11);
-                            osc.start(now); osc.stop(now + 0.11);
-                        } else if (type === 'glide') {
-                            osc.type = 'sine';
-                            osc.frequency.setValueAtTime(360, now);
-                            osc.frequency.exponentialRampToValueAtTime(720, now + 0.35);
-                            gain.gain.setValueAtTime(0.001, now);
-                            gain.gain.linearRampToValueAtTime(0.024, now + 0.1);
-                            gain.gain.exponentialRampToValueAtTime(0.0001, now + 0.38);
-                            osc.start(now); osc.stop(now + 0.38);
+                        // A single soft master bus keeps stacked voices controlled.
+                        if (!this.sfxBus) {
+                            const bus = ctx.createGain();
+                            const compressor = ctx.createDynamicsCompressor();
+                            bus.gain.setValueAtTime(0.72, now);
+                            compressor.threshold.setValueAtTime(-24, now);
+                            compressor.knee.setValueAtTime(18, now);
+                            compressor.ratio.setValueAtTime(3.2, now);
+                            compressor.attack.setValueAtTime(0.004, now);
+                            compressor.release.setValueAtTime(0.18, now);
+                            bus.connect(compressor);
+                            compressor.connect(ctx.destination);
+                            this.sfxBus = bus;
                         }
-                    } catch (e) {}
+                        const output = this.sfxBus;
+
+                        const tone = (frequency, options = {}) => {
+                            const {
+                                wave = 'sine', endFrequency = frequency, offset = 0,
+                                duration = 0.12, peak = 0.012, attack = 0.012,
+                                detune = 0, filter = null
+                            } = options;
+                            const osc = ctx.createOscillator();
+                            const gain = ctx.createGain();
+                            osc.type = wave;
+                            osc.detune.setValueAtTime(detune, now + offset);
+                            osc.frequency.setValueAtTime(Math.max(1, frequency), now + offset);
+                            if (endFrequency !== frequency) {
+                                osc.frequency.exponentialRampToValueAtTime(Math.max(1, endFrequency), now + offset + duration);
+                            }
+                            let node = osc;
+                            if (filter) {
+                                const low = ctx.createBiquadFilter();
+                                low.type = filter.type || 'lowpass';
+                                low.frequency.setValueAtTime(filter.frequency || 2200, now + offset);
+                                low.Q.setValueAtTime(filter.q || 0.7, now + offset);
+                                osc.connect(low);
+                                node = low;
+                            }
+                            node.connect(gain);
+                            gain.connect(output);
+                            const begin = now + offset;
+                            gain.gain.setValueAtTime(0.0001, begin);
+                            gain.gain.exponentialRampToValueAtTime(Math.max(0.0002, peak), begin + Math.min(attack, duration * 0.45));
+                            gain.gain.exponentialRampToValueAtTime(0.0001, begin + duration);
+                            osc.start(begin);
+                            osc.stop(begin + duration + 0.015);
+                        };
+
+                        const softNoise = (options = {}) => {
+                            const { offset = 0, duration = 0.10, peak = 0.0025, cutoff = 2600, type: filterType = 'highpass' } = options;
+                            if (!this.sfxNoiseBuffer) {
+                                const buffer = ctx.createBuffer(1, Math.ceil(ctx.sampleRate * 0.24), ctx.sampleRate);
+                                const data = buffer.getChannelData(0);
+                                for (let i = 0; i < data.length; i++) data[i] = (Math.random() * 2 - 1) * (1 - i / data.length * 0.25);
+                                this.sfxNoiseBuffer = buffer;
+                            }
+                            const source = ctx.createBufferSource();
+                            const filter = ctx.createBiquadFilter();
+                            const gain = ctx.createGain();
+                            source.buffer = this.sfxNoiseBuffer;
+                            filter.type = filterType;
+                            filter.frequency.setValueAtTime(cutoff, now + offset);
+                            filter.Q.setValueAtTime(0.45, now + offset);
+                            source.connect(filter);
+                            filter.connect(gain);
+                            gain.connect(output);
+                            const begin = now + offset;
+                            gain.gain.setValueAtTime(0.0001, begin);
+                            gain.gain.linearRampToValueAtTime(peak, begin + Math.min(0.012, duration * 0.35));
+                            gain.gain.exponentialRampToValueAtTime(0.0001, begin + duration);
+                            source.start(begin);
+                            source.stop(begin + duration + 0.01);
+                        };
+
+                        switch (type) {
+                            case 'tap':
+                                // A tiny glass touch: rounded low body with a clean upper sparkle.
+                                tone(520, { endFrequency: 690, duration: 0.085, peak: 0.013, attack: 0.008 });
+                                tone(1320, { endFrequency: 1080, wave: 'triangle', offset: 0.006, duration: 0.052, peak: 0.0032, attack: 0.004 });
+                                break;
+                            case 'tick':
+                            case 'bootTick':
+                                // Restrained interface tick; boot log is slightly warmer and quieter.
+                                tone(type === 'bootTick' ? 760 : 1040, {
+                                    endFrequency: type === 'bootTick' ? 690 : 920,
+                                    wave: 'sine', duration: type === 'bootTick' ? 0.046 : 0.034,
+                                    peak: type === 'bootTick' ? 0.0048 : 0.0062, attack: 0.003
+                                });
+                                tone(type === 'bootTick' ? 1520 : 2080, {
+                                    wave: 'sine', offset: 0.004, duration: 0.022,
+                                    peak: 0.0014, attack: 0.002
+                                });
+                                break;
+                            case 'countdown':
+                                // A softer, lower tick than the typing/search sound.
+                                tone(690, { endFrequency: 610, duration: 0.075, peak: 0.007, attack: 0.005 });
+                                tone(1035, { offset: 0.008, duration: 0.045, peak: 0.0018, attack: 0.004 });
+                                break;
+                            case 'pop':
+                                // Warm plucked glass with a short octave shimmer.
+                                tone(560, { endFrequency: 820, duration: 0.145, peak: 0.014, attack: 0.008 });
+                                tone(840, { endFrequency: 1120, wave: 'triangle', offset: 0.018, duration: 0.12, peak: 0.0042, attack: 0.008 });
+                                tone(1680, { offset: 0.028, duration: 0.075, peak: 0.0015, attack: 0.004 });
+                                break;
+                            case 'glide':
+                                // Airy upward sweep used for transitions and boot completion.
+                                tone(260, { endFrequency: 620, wave: 'triangle', duration: 0.34, peak: 0.009, attack: 0.055, filter: { frequency: 1500 } });
+                                tone(520, { endFrequency: 780, offset: 0.10, duration: 0.24, peak: 0.0035, attack: 0.06 });
+                                softNoise({ offset: 0.02, duration: 0.22, peak: 0.0017, cutoff: 1800 });
+                                break;
+                            case 'portal':
+                                // Soft ascending maj9-like chord, layered rather than a loud alarm.
+                                [392, 493.88, 587.33, 739.99, 880].forEach((freq, index) => {
+                                    const offset = index * 0.075;
+                                    tone(freq, { offset, duration: 0.62, peak: 0.0068 - index * 0.00045, attack: 0.075 });
+                                    if (index === 2 || index === 4) {
+                                        tone(freq * 2, { offset: offset + 0.025, duration: 0.34, peak: 0.0015, attack: 0.045 });
+                                    }
+                                });
+                                softNoise({ offset: 0.22, duration: 0.36, peak: 0.0012, cutoff: 4200 });
+                                break;
+                            case 'open':
+                                tone(420, { endFrequency: 560, duration: 0.16, peak: 0.009, attack: 0.018 });
+                                tone(630, { offset: 0.055, duration: 0.19, peak: 0.007, attack: 0.022 });
+                                break;
+                            case 'close':
+                                tone(620, { endFrequency: 420, duration: 0.14, peak: 0.008, attack: 0.012 });
+                                tone(470, { endFrequency: 350, offset: 0.028, duration: 0.12, peak: 0.0045, attack: 0.012 });
+                                break;
+                            case 'nav':
+                            case 'select':
+                                tone(type === 'nav' ? 480 : 590, { endFrequency: type === 'nav' ? 640 : 760, duration: 0.11, peak: 0.009, attack: 0.009 });
+                                tone(type === 'nav' ? 720 : 950, { offset: 0.035, duration: 0.10, peak: 0.0038, attack: 0.012 });
+                                break;
+                            case 'toggle':
+                                tone(660, { endFrequency: 880, duration: 0.10, peak: 0.008, attack: 0.008 });
+                                tone(990, { offset: 0.025, duration: 0.085, peak: 0.0032, attack: 0.008 });
+                                break;
+                            case 'theme':
+                                tone(this.isDark ? 740 : 520, { endFrequency: this.isDark ? 1040 : 780, duration: 0.23, peak: 0.009, attack: 0.025 });
+                                tone(this.isDark ? 1108.73 : 783.99, { offset: 0.07, duration: 0.24, peak: 0.004, attack: 0.035 });
+                                break;
+                            case 'bookmark':
+                                tone(587.33, { duration: 0.17, peak: 0.010, attack: 0.012 });
+                                tone(880, { offset: 0.055, duration: 0.22, peak: 0.007, attack: 0.015 });
+                                tone(1174.66, { offset: 0.105, duration: 0.16, peak: 0.0028, attack: 0.012 });
+                                break;
+                            case 'success':
+                            case 'confirm':
+                                [523.25, 659.25, 783.99, 1046.5].forEach((freq, index) => {
+                                    tone(freq, { offset: index * 0.055, duration: 0.26, peak: index === 3 ? 0.0035 : 0.007, attack: 0.02 });
+                                });
+                                break;
+                        }
+                    } catch (e) {
+                        // Audio is optional; never interrupt navigation or UI actions.
+                    }
                 },
 
                 // Two-Phase iOS Spatial Navigation
                 switchTab(tab) {
                     if (this.activeTab === tab && this.stagePhase === 'idle') return;
-                    this.playSfx('tap');
+                    this.playSfx('nav');
                     this.performTabTransition(tab, true);
                 },
                 performTabTransition(tab, pushHistory) {
@@ -4298,7 +4406,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     this.rulePillStretching = true;
                     this.rulePillTimer = setTimeout(() => { this.rulePillStretching = false; }, 260);
 
-                    this.playSfx('tap');
+                    this.playSfx('nav');
                     this.ruleStagePhase = 'leaving';
 
                     this.ruleSwitchTimer = setTimeout(() => {
@@ -4330,7 +4438,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     const selectedText = window.getSelection ? window.getSelection().toString() : '';
                     if (selectedText && selectedText.length > 0) return;
                     if (e) this.triggerRipple(e);
-                    this.playSfx('tap');
+                    this.playSfx(this.openAccordion === id ? 'close' : 'open');
                     this.openAccordion = this.openAccordion === id ? null : id;
                     setTimeout(() => this.handleScroll(), 300);
                 },
@@ -4422,13 +4530,13 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                         try {
                             document.execCommand('copy');
                             this.showToast(msg);
-                            this.playSfx('pop');
+                            this.playSfx('success');
                         } catch (e) {}
                         ta.remove();
                     };
                     if (navigator.clipboard && window.isSecureContext) {
                         navigator.clipboard.writeText(text)
-                            .then(() => { this.showToast(msg); this.playSfx('pop'); })
+                            .then(() => { this.showToast(msg); this.playSfx('success'); })
                             .catch(() => fallbackCopy(text));
                     } else {
                         fallbackCopy(text);
@@ -4437,7 +4545,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
 
                 // Discord Flow: smooth five-second cooldown, then explicit confirmation.
                 startDiscordFlow() {
-                    this.playSfx('pop');
+                    this.playSfx('open');
                     this.sheetDragY = 0;
                     this.discordStep = 'countdown';
                     this.discordModal = true;
@@ -4463,7 +4571,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                         if (nextSecond !== lastSecond) {
                             lastSecond = nextSecond;
                             this.countdown = nextSecond;
-                            if (nextSecond > 0) this.playSfx('tick');
+                            if (nextSecond > 0) this.playSfx('countdown');
                         }
 
                         if (progress >= 1) {
@@ -4471,7 +4579,7 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                             this.countdownProgress = 100;
                             this.countdownRaf = null;
                             this.discordStep = 'confirm';
-                            this.playSfx('pop');
+                            this.playSfx('success');
                             return;
                         }
                         this.countdownRaf = requestAnimationFrame(animateCooldown);
@@ -4487,10 +4595,10 @@ html.dark .mastreo-discord-dialog { background:linear-gradient(145deg,rgba(27,25
                     this.discordStep = 'countdown';
                     this.countdown = 5;
                     this.countdownProgress = 0;
-                    this.playSfx('pop');
+                    this.playSfx('confirm');
                 },
                 cancelDiscordFlow() {
-                    this.playSfx('tap');
+                    this.playSfx('close');
                     this.discordModal = false;
                     this.sheetDragY = 0;
                     this.discordStep = 'countdown';
